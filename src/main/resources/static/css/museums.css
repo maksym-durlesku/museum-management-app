@@ -1,0 +1,28 @@
+.museum-card{
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.museum-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.12);
+}
+
+.museum-thumb{
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.museum-thumb img{
+    object-fit: cover;
+}
+
+.museum-rating{
+    position: absolute;
+    right: 12px;
+    top: 12px;
+}

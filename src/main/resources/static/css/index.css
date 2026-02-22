@@ -1,0 +1,30 @@
+body {
+    background:
+            radial-gradient(1200px 600px at 20% 20%, rgba(255,255,255,0.08), transparent 60%),
+            linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #4c1d95 100%);
+    background-attachment: fixed;
+}
+
+.hero{
+    min-height: 85vh;
+}
+
+.hero-stat{
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.hero-stat-value{
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.hero-stat-label{
+    color: rgba(255,255,255,0.75);
+    margin-top: 6px;
+}

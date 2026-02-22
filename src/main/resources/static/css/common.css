@@ -1,0 +1,36 @@
+:root{
+    --app-card-radius: 16px;
+
+    --navbar-height: 86px;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: #f6f7fb;
+    padding-top: var(--navbar-height);
+}
+
+:target {
+    scroll-margin-top: calc(var(--navbar-height) + 12px);
+}
+
+.page-title {
+    letter-spacing: -0.02em;
+}
+
+.soft-card {
+    border: 0;
+    border-radius: var(--app-card-radius);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.table thead th {
+    white-space: nowrap;
+}
+
+.muted {
+    color: rgba(33, 37, 41, 0.65);
+}

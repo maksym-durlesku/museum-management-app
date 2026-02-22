@@ -1,0 +1,79 @@
+## Programming 5 – Museums Application
+
+### Student information
+
+- **Name**: Maksym Durlesku  
+- **KdG email**: maksym.durlesku@student.kdg.be  
+- **Student ID**: 0172822-65  
+- **Academic year**: 2025-2026  
+- **Group**: ACS201  
+
+### Domain entities
+
+- **Museum**: represents a museum (name, location, established date, visitor capacity, rating, image, public flag, type).  
+- **Exhibit**: represents an exhibit (title, description, creation date, number of items, estimated value, image, on-display flag, category).  
+- **ExhibitMuseum**: join entity that models the many-to-many association between `Exhibit` and `Museum`.  
+- **Curator**: represents a curator working in a museum (name, specialization, hire date, years of experience, salary, profile image, certification flag, associated museum).  
+
+### Prerequisites
+
+- **Java** 21 (or a compatible JDK installed and on your `PATH`)  
+- **Gradle wrapper** (already included in the project)  
+- **Docker** and **Docker Compose** to run the PostgreSQL database  
+
+### Build and run instructions (CLI only)
+
+All commands below are executed from the **project root** (the directory containing `build.gradle`).
+
+#### 1. Start the PostgreSQL database
+
+```bash
+docker compose up -d
+```
+
+This starts a PostgreSQL container using the configuration in `docker-compose.yml` (database `boardgames`, user `spring`, password `spring` exposed on port `5050`).
+
+#### 2. Build the application
+
+On macOS/Linux:
+
+```bash
+./gradlew clean build
+```
+
+On Windows (PowerShell or cmd):
+
+```bash
+gradlew clean build
+```
+
+#### 3. Run the application
+
+On macOS/Linux:
+
+```bash
+./gradlew bootRun
+```
+
+On Windows:
+
+```bash
+gradlew bootRun
+```
+
+By default, the application starts on port `8080`.  
+Once started, you can open it in a browser at:
+
+- `http://localhost:8080/` – home page  
+- `http://localhost:8080/museums` – museums overview  
+- `http://localhost:8080/exhibits` – exhibits overview  
+
+#### 4. Stopping the application and database
+
+- Stop the Spring Boot application with `Ctrl + C` in the terminal where `bootRun` is running.  
+- Stop and remove the PostgreSQL container:
+
+```bash
+docker compose down
+```
+
