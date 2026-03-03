@@ -1,8 +1,10 @@
 package com.example.prog5.service;
 
+
 import com.example.prog5.domain.Exhibit;
 import com.example.prog5.domain.ExhibitMuseum;
 import com.example.prog5.domain.Museum;
+import com.example.prog5.domain.exception.NotFoundException;
 import com.example.prog5.domain.enums.MuseumType;
 import com.example.prog5.repository.ExhibitMuseumJpaRepository;
 import com.example.prog5.repository.MuseumJpaRepository;
@@ -45,6 +47,8 @@ public class MuseumServiceSpringDataImpl
 
     @Override
     public List<Exhibit> getExhibitsForMuseum(int museumId) {
+        museumJpaRepository.findById(museumId).orElseThrow(()-> NotFoundException.forMuseum(museumId));
+
         return exhibitMuseumJpaRepository.findByMuseumIdWithExhibit(museumId)
                 .stream()
                 .map(ExhibitMuseum::getExhibit)
@@ -54,7 +58,7 @@ public class MuseumServiceSpringDataImpl
 
     @Override
     public void deleteMuseum(int id) {
-        Museum museum = museumJpaRepository.findById(id).orElseThrow();
+        Museum museum = museumJpaRepository.findById(id).orElseThrow(() -> NotFoundException.forMuseum(id));
 
         museum.getCurators().forEach(c -> c.setMuseum(null));
 

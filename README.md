@@ -77,3 +77,79 @@ Once started, you can open it in a browser at:
 docker compose down
 ```
 
+---
+
+## Week 2
+
+### Fetching exhibits of one museum – OK (200)
+
+**Request**
+
+```
+GET http://localhost:8080/api/museums/1/exhibits
+Accept: application/json
+```
+
+**Response**
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[
+  { "id": 1, "title": "Mona Lisa", "category": "PAINTING" },
+  { "id": 2, "title": "Impressionist Masters", "category": "PAINTING" }
+]
+```
+
+### Fetching exhibits of one museum – Not Found (404)
+
+**Request**
+
+```
+GET http://localhost:8080/api/museums/9999/exhibits
+Accept: application/json
+```
+
+**Response**
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "message": "Museum #9999 not found" }
+```
+
+### Deleting one museum – No Content (204)
+
+**Request**
+
+```
+DELETE http://localhost:8080/api/museums/35
+Accept: application/json
+```
+
+**Response**
+
+```
+HTTP/1.1 204 No Content
+```
+
+### Deleting one museum – Not Found (404)
+
+**Request**
+
+```
+DELETE http://localhost:8080/api/museums/9999
+Accept: application/json
+```
+
+**Response**
+
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "message": "Museum #9999 not found" }
+```
+

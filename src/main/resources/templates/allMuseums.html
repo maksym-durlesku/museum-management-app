@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" th:href="@{/css/common.css}">
     <link rel="stylesheet" th:href="@{/css/museums.css}">
+
+    <script src="/js/museums.js" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -61,32 +63,43 @@
         </div>
 
         <div class="row g-4" th:if="${!#lists.isEmpty(theMuseums)}">
-            <div class="col-12 col-md-6 col-lg-3" th:each="museum : ${theMuseums}">
-                <a th:href="@{'/museums/' + ${museum.museumID}}" class="text-decoration-none">
-                    <div class="card museum-card h-100">
-                        <div class="museum-thumb">
-                            <img th:src="${#strings.startsWith(museum.imageFileName, 'http')
+            <div class="col-12 col-md-6 col-lg-3"
+                 th:each="museum : ${theMuseums}"
+                 th:id="'museum-' + ${museum.museumID}">
+
+                <div class="card museum-card h-100">
+                    <div class="museum-thumb">
+                        <img th:src="${#strings.startsWith(museum.imageFileName, 'http')
                             ? museum.imageFileName
                             : '/images/museums/' + museum.imageFileName}"
-                                 class="w-100 h-100"
-                                 th:alt="${museum.name}">
-                            <div class="museum-rating">
-                <span class="badge text-bg-light">
-                  ★ <span th:text="${museum.rating}">0.0</span>
-                </span>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <h6 class="fw-bold mb-1 text-body" th:text="${museum.name}">Museum name</h6>
-                            <div class="muted small" th:text="${museum.location}">Location</div>
-                        </div>
-
-                        <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-                            <span class="btn btn-sm btn-primary w-100">Open details</span>
+                             class="w-100 h-100"
+                             th:alt="${museum.name}">
+                        <div class="museum-rating">
+                            <span class="badge text-bg-light">
+                                ★ <span th:text="${museum.rating}">0.0</span>
+                            </span>
                         </div>
                     </div>
-                </a>
+
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-1 text-body" th:text="${museum.name}">Museum name</h6>
+                        <div class="muted small" th:text="${museum.location}">Location</div>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3 d-grid gap-2">
+                        <a th:href="@{'/museums/' + ${museum.museumID}}"
+                           class="btn btn-sm btn-primary w-100">
+                            Open details
+                        </a>
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger w-100 remove-museum-button"
+                                th:attrappend="data-museum-id=${museum.museumID}">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+
             </div>
         </div>
 

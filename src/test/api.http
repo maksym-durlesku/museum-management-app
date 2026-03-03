@@ -1,0 +1,21 @@
+### Fetch exhibits of one museum - OK (200)
+GET http://localhost:8080/api/museums/1/exhibits
+Accept: application/json
+
+###
+
+### Fetch exhibits of one museum - Not Found (404)
+GET http://localhost:8080/api/museums/9999/exhibits
+Accept: application/json
+
+###
+
+### Delete one museum - No Content (204)
+DELETE http://localhost:8080/api/museums/35
+Accept: application/json
+
+###
+
+### Delete one museum - Not Found (404)
+DELETE http://localhost:8080/api/museums/9999
+Accept: application/json
