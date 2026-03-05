@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Museum</title>
+
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+    <script src="/js/add-museum.js" defer></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/navigation :: navbar}"></header>
+
+<main class="flex-fill container my-4">
+
+    <h1 class="mb-4">Add Museum</h1>
+
+    <div id="created-result" class="alert alert-success d-none"></div>
+
+    <form id="add-museum-form"
+          th:object="${museum}"
+          class="row g-3">
+
+        <div class="col-md-6">
+            <label class="form-label">Name</label>
+            <input id="name" type="text" th:field="*{name}" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{name}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Location</label>
+            <input id="location" type="text" th:field="*{location}" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{location}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Established Date</label>
+            <input id="establishedDate" type="date" th:field="*{establishedDate}" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{establishedDate}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Visitor Capacity</label>
+            <input id="visitorCapacity" type="number" th:field="*{visitorCapacity}" min="1" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{visitorCapacity}"></div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Rating (0–5)</label>
+            <input id="rating" type="number" th:field="*{rating}" step="0.1" min="0" max="5" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{rating}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Type</label>
+            <select id="type" th:field="*{type}" class="form-select">
+                <option value="" disabled>Select type</option>
+                <option th:each="t : ${types}"
+                        th:value="${t}"
+                        th:text="${t}">
+                </option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{type}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Image file name (or URL)</label>
+            <input id="imageFileName" type="text" th:field="*{imageFileName}" class="form-control">
+            <div class="text-danger small mt-1" th:errors="*{imageFileName}"></div>
+        </div>
+
+        <div class="col-12 form-check my-2">
+            <input id="isPublic" type="checkbox" th:field="*{isPublic}" class="form-check-input">
+            <label class="form-check-label">Public</label>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Exhibits (optional)</label>
+            <select id="exhibitIds" name="exhibitIds" class="form-select" multiple size="6">
+                <option th:each="e : ${exhibits}"
+                        th:value="${e.exhibitID}"
+                        th:text="${e.title}">
+                </option>
+            </select>
+        </div>
+
+        <div class="col-12 mt-2">
+            <button class="btn btn-primary" type="submit">Add Museum</button>
+            <a th:href="@{/museums}" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

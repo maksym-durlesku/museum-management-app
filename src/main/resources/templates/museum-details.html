@@ -22,9 +22,9 @@
             <div>
                 <h1 class="page-title fw-bold mb-1" th:text="${museum.name}">Museum Name</h1>
                 <div class="muted">
-                    <span th:text="${museum.type}">TYPE</span>
+                    <span id="museum-type-top" th:text="${museum.type}">TYPE</span>
                     <span class="mx-2">•</span>
-                    <span th:text="${museum.location}">Location</span>
+                    <span id="museum-location-top" th:text="${museum.location}">Location</span>
                 </div>
             </div>
             <a th:href="@{/museums}" class="btn btn-outline-secondary">← Back</a>
@@ -34,9 +34,10 @@
             <div class="col-12 col-lg-6">
                 <div class="soft-card p-0 overflow-hidden">
                     <div class="details-image">
-                        <img th:src="${#strings.startsWith(museum.imageFileName,'http')
-                 ? museum.imageFileName
-                 : '/images/museums/' + museum.imageFileName}"
+                        <img id="museum-image"
+                             th:src="${#strings.startsWith(museum.imageFileName,'http')
+        ? museum.imageFileName
+        : '/images/museums/' + museum.imageFileName}"
                              class="w-100 h-100"
                              th:alt="${museum.name}">
                     </div>
@@ -51,7 +52,7 @@
                             <div class="muted">Key details about the museum</div>
                         </div>
 
-                        <span class="badge"
+                        <span id="museum-public-badge" class="badge"
                               th:classappend="${museum.isPublic} ? ' text-bg-success' : ' text-bg-secondary'"
                               th:text="${museum.isPublic} ? 'Public' : 'Private'">Public</span>
                     </div>
@@ -66,21 +67,21 @@
                         <div class="col-6">
                             <div class="stat">
                                 <div class="stat-label">Capacity</div>
-                                <div class="stat-value" th:text="${museum.visitorCapacity}">0</div>
+                                <div class="stat-value" id="museum-capacity" th:text="${museum.visitorCapacity}">0</div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="stat">
                                 <div class="stat-label">Rating</div>
                                 <div class="stat-value">
-                                    ★ <span th:text="${museum.rating}">0.0</span>
+                                    ★ <span id="museum-rating-value" th:text="${museum.rating}">0.0</span>
                                 </div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="stat">
                                 <div class="stat-label">Type</div>
-                                <div class="stat-value" th:text="${museum.type}">TYPE</div>
+                                <div class="stat-value" id="museum-type-overview" th:text="${museum.type}">TYPE</div>
                             </div>
                         </div>
                     </div>
@@ -93,10 +94,6 @@
                             th:attrappend="data-museum-id=${museum.museumID}">
                         Delete Museum
                     </button>
-
-                    <div class="small muted text-center mt-2">
-                        Action cannot be undone.
-                    </div>
                 </div>
             </div>
         </div>
@@ -149,6 +146,82 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+
+        <hr class="my-4">
+
+        <h4>Edit museum</h4>
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-12 col-md-6">
+                <label class="form-label">Name</label>
+                <input id="edit-name" class="form-control" th:value="${museum.name}">
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label">Location</label>
+                <input id="edit-location" class="form-control" th:value="${museum.location}">
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Visitor capacity</label>
+                <input id="edit-capacity"
+                       type="number"
+                       class="form-control"
+                       min="1"
+                       th:value="${museum.visitorCapacity}">
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Rating</label>
+                <input id="edit-rating"
+                       type="number"
+                       step="0.1"
+                       min="0"
+                       max="5"
+                       class="form-control"
+                       th:value="${museum.rating}">
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Type</label>
+                <select id="edit-type" class="form-select">
+                    <option th:each="t : ${types}"
+                            th:value="${t}"
+                            th:text="${t}"
+                            th:selected="${t == museum.type}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-8">
+                <label class="form-label">Image file name</label>
+                <input id="edit-image" class="form-control" th:value="${museum.imageFileName}">
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="form-check">
+                    <input id="edit-public"
+                           class="form-check-input"
+                           type="checkbox"
+                           th:checked="${museum.isPublic}">
+                    <label class="form-check-label" for="edit-public">Public</label>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <button id="save-museum"
+                        class="btn btn-success w-100"
+                        th:attr="data-museum-id=${museum.museumID}">
+                    Save changes
+                </button>
+            </div>
+
+            <div class="col-12 col-md-8">
+                <small id="save-status" class="text-muted"></small>
+            </div>
+
         </div>
 
     </div>

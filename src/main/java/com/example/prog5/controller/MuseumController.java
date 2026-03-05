@@ -1,15 +1,20 @@
 package com.example.prog5.controller;
 
+import com.example.prog5.controller.mapper.MuseumMapper;
+import com.example.prog5.controller.viewmodel.MuseumViewModel;
 import com.example.prog5.domain.Museum;
 import com.example.prog5.domain.enums.MuseumType;
 import com.example.prog5.service.interfaces.curator.CuratorQueryService;
+import com.example.prog5.service.interfaces.exhibit.ExhibitQueryService;
 import com.example.prog5.service.interfaces.museum.MuseumAnalyticsService;
 import com.example.prog5.service.interfaces.museum.MuseumCommandService;
 import com.example.prog5.service.interfaces.museum.MuseumQueryService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
@@ -25,15 +30,21 @@ public class MuseumController {
     private final MuseumCommandService commandService;
     private final MuseumAnalyticsService analyticsService;
     private final CuratorQueryService curatorService;
+    private final ExhibitQueryService exhibitQueryService;
+    private final MuseumMapper museumMapper;
 
     public MuseumController(MuseumQueryService queryService,
                             MuseumCommandService commandService,
                             MuseumAnalyticsService analyticsService,
-                            CuratorQueryService curatorService) {
+                            CuratorQueryService curatorService,
+                            ExhibitQueryService exhibitQueryService,
+                            MuseumMapper museumMapper) {
         this.queryService = queryService;
         this.commandService = commandService;
         this.analyticsService = analyticsService;
         this.curatorService = curatorService;
+        this.exhibitQueryService = exhibitQueryService;
+        this.museumMapper = museumMapper;
     }
 
     @GetMapping("")
@@ -71,6 +82,7 @@ public class MuseumController {
         model.addAttribute("exhibits", queryService.getExhibitsForMuseum(id));
         model.addAttribute("curators", curatorService.getCuratorsByMuseum(id));
 
+        model.addAttribute("types", MuseumType.values());
         return "museum-details";
     }
 
@@ -94,5 +106,31 @@ public class MuseumController {
         model.addAttribute("types", MuseumType.values());
 
         return "allMuseums";
+    }
+
+    @GetMapping("/add")
+    public String showAddMuseumForm(Model model) {
+        model.addAttribute("museum", new MuseumViewModel());
+        model.addAttribute("types", MuseumType.values());
+        model.addAttribute("exhibits", exhibitQueryService.getAllExhibits());
+        return "add-museum";
+    }
+
+    @PostMapping("/add")
+    public String addMuseum(@Valid @ModelAttribute("museum") MuseumViewModel museumVm,
+                            BindingResult bindingResult,
+                            @RequestParam(value = "exhibitIds", required = false) List<Integer> exhibitIds,
+                            Model model) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("types", MuseumType.values());
+            model.addAttribute("exhibits", exhibitQueryService.getAllExhibits());
+            return "add-museum";
+        }
+
+        Museum museumEntity = museumMapper.toEntity(museumVm);
+        Museum saved = commandService.createMuseum(museumEntity, exhibitIds);
+
+        return "redirect:/museums/" + saved.getMuseumID();
     }
 }

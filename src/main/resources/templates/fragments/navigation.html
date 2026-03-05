@@ -32,12 +32,21 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
 
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul class="navbar-nav">
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/exhibits}">All Exhibits</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" th:href="@{/museums}">All Museums</a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/exhibits/add}">Add Exhibit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/museums/add}">Add Museums</a>
                 </li>
             </ul>
 

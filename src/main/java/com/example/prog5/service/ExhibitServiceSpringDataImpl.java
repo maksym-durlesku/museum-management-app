@@ -4,8 +4,10 @@ import com.example.prog5.domain.Exhibit;
 import com.example.prog5.domain.ExhibitMuseum;
 import com.example.prog5.domain.Museum;
 import com.example.prog5.domain.enums.ExhibitCategory;
+import com.example.prog5.domain.exception.NotFoundException;
 import com.example.prog5.repository.ExhibitJpaRepository;
 import com.example.prog5.repository.ExhibitMuseumJpaRepository;
+import com.example.prog5.repository.MuseumJpaRepository;
 import com.example.prog5.service.interfaces.exhibit.ExhibitCommandService;
 import com.example.prog5.service.interfaces.exhibit.ExhibitQueryService;
 import com.example.prog5.service.interfaces.exhibit.ExhibitSearchService;
@@ -21,10 +23,12 @@ public class ExhibitServiceSpringDataImpl
 
     private final ExhibitJpaRepository exhibitJpaRepository;
     private final ExhibitMuseumJpaRepository exhibitMuseumJpaRepository;
+    private final MuseumJpaRepository museumJpaRepository;
 
-    public ExhibitServiceSpringDataImpl(ExhibitJpaRepository exhibitJpaRepository, ExhibitMuseumJpaRepository exhibitMuseumJpaRepository) {
+    public ExhibitServiceSpringDataImpl(ExhibitJpaRepository exhibitJpaRepository, ExhibitMuseumJpaRepository exhibitMuseumJpaRepository, MuseumJpaRepository museumJpaRepository) {
         this.exhibitJpaRepository = exhibitJpaRepository;
         this.exhibitMuseumJpaRepository = exhibitMuseumJpaRepository;
+        this.museumJpaRepository = museumJpaRepository;
     }
 
     @Override
@@ -72,5 +76,30 @@ public class ExhibitServiceSpringDataImpl
     @Override
     public List<Exhibit> findByEstimatedValueGreaterThan(double minValue) {
         return exhibitJpaRepository.findByEstimatedValueGreaterThan(minValue);
+    }
+
+    @Override
+    public Exhibit createExhibit(Exhibit exhibit, List<Integer> museumIds) {
+        Exhibit saved = exhibitJpaRepository.save(exhibit);
+
+        if (museumIds == null || museumIds.isEmpty()) {
+            return saved;
+        }
+
+        List<ExhibitMuseum> links = museumIds.stream()
+                .filter(id -> id != null)
+                .distinct()
+                .map(museumId -> {
+                    Museum m = museumJpaRepository.findById(museumId)
+                            .orElseThrow(() -> NotFoundException.forMuseum(museumId));
+                    ExhibitMuseum link = new ExhibitMuseum();
+                    link.setExhibit(saved);
+                    link.setMuseum(m);
+                    return link;
+                })
+                .toList();
+
+        exhibitMuseumJpaRepository.saveAll(links);
+        return saved;
     }
 }

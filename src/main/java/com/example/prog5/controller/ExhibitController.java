@@ -1,17 +1,23 @@
 package com.example.prog5.controller;
 
+import com.example.prog5.controller.mapper.ExhibitMapper;
+import com.example.prog5.controller.viewmodel.ExhibitViewModel;
 import com.example.prog5.domain.Exhibit;
 import com.example.prog5.domain.enums.ExhibitCategory;
 import com.example.prog5.service.interfaces.exhibit.ExhibitCommandService;
 import com.example.prog5.service.interfaces.exhibit.ExhibitQueryService;
 import com.example.prog5.service.interfaces.exhibit.ExhibitSearchService;
+import com.example.prog5.service.interfaces.museum.MuseumQueryService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collection;
+import java.util.List;
 
 @Controller
 @RequestMapping("/exhibits")
@@ -22,13 +28,19 @@ public class ExhibitController {
     private final ExhibitQueryService queryService;
     private final ExhibitCommandService commandService;
     private final ExhibitSearchService searchService;
+    private final MuseumQueryService museumQueryService;
+    private final ExhibitMapper exhibitMapper;
 
     public ExhibitController(ExhibitQueryService queryService,
                              ExhibitCommandService commandService,
-                             ExhibitSearchService searchService) {
+                             ExhibitSearchService searchService,
+                             MuseumQueryService museumQueryService,
+                             ExhibitMapper exhibitMapper) {
         this.queryService = queryService;
         this.commandService = commandService;
         this.searchService = searchService;
+        this.museumQueryService = museumQueryService;
+        this.exhibitMapper = exhibitMapper;
     }
 
     @GetMapping("")
@@ -80,7 +92,7 @@ public class ExhibitController {
         model.addAttribute("theExhibits", searchService.findByTitleContainingIgnoreCase(text));
         model.addAttribute("searchText", text);
         model.addAttribute("selectedCategory", null);
-        model.addAttribute("categories", ExhibitCategory.values()); // чтобы dropdown не пропал
+        model.addAttribute("categories", ExhibitCategory.values());
 
         return "allExhibits";
     }
@@ -91,8 +103,34 @@ public class ExhibitController {
         model.addAttribute("theExhibits", searchService.findByEstimatedValueGreaterThan(min));
         model.addAttribute("minValue", min);
         model.addAttribute("selectedCategory", null);
-        model.addAttribute("categories", ExhibitCategory.values()); // чтобы dropdown не пропал
+        model.addAttribute("categories", ExhibitCategory.values());
 
         return "allExhibits";
+    }
+
+    @GetMapping("/add")
+    public String showAddExhibitForm(Model model) {
+        model.addAttribute("exhibit", new ExhibitViewModel());
+        model.addAttribute("categories", ExhibitCategory.values());
+        model.addAttribute("museums", museumQueryService.getAllMuseums());
+        return "add-exhibit";
+    }
+
+    @PostMapping("/add")
+    public String addExhibit(@Valid @ModelAttribute("exhibit") ExhibitViewModel exhibitVm,
+                             BindingResult bindingResult,
+                             @RequestParam(value = "museumIds", required = false) List<Integer> museumIds,
+                             Model model) {
+
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", ExhibitCategory.values());
+            model.addAttribute("museums", museumQueryService.getAllMuseums());
+            return "add-exhibit";
+        }
+
+        Exhibit exhibitEntity = exhibitMapper.toEntity(exhibitVm);
+        Exhibit saved = commandService.createExhibit(exhibitEntity, museumIds);
+
+        return "redirect:/exhibits/" + saved.getExhibitID();
     }
 }

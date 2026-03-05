@@ -1,15 +1,16 @@
 package com.example.prog5.webapi;
 
+import com.example.prog5.domain.Museum;
+import com.example.prog5.domain.exception.NotFoundException;
 import com.example.prog5.service.MuseumServiceSpringDataImpl;
 import com.example.prog5.service.interfaces.museum.MuseumCommandService;
 import com.example.prog5.service.interfaces.museum.MuseumQueryService;
-import com.example.prog5.webapi.dto.ExhibitDto;
+import com.example.prog5.webapi.dto.*;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,10 +20,14 @@ public class MuseumApiController {
 
     private final MuseumQueryService museumQueryService;
     private final MuseumCommandService museumCommandService;
+    private final MuseumMapper museumMapper;
 
-    public MuseumApiController(MuseumQueryService museumQueryService, MuseumCommandService museumCommandService) {
+    public MuseumApiController(MuseumQueryService museumQueryService,
+                               MuseumCommandService museumCommandService,
+                               MuseumMapper museumMapper) {
         this.museumQueryService = museumQueryService;
         this.museumCommandService = museumCommandService;
+        this.museumMapper = museumMapper;
     }
 
     @GetMapping("/{id}/exhibits")
@@ -39,5 +44,25 @@ public class MuseumApiController {
     public ResponseEntity<Void> deleteMuseum(@PathVariable final int id) {
         museumCommandService.deleteMuseum(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping
+    public ResponseEntity<MuseumDto> add(@RequestBody @Valid AddMuseumDto addMuseumDto) {
+        Museum museum = museumMapper.map(addMuseumDto);
+        Museum saved = museumCommandService.add(museum);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(museumMapper.map(saved));
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<MuseumDto> update(@PathVariable int id,
+                                            @RequestBody @Valid UpdateMuseumDto dto) {
+        Museum existing = museumQueryService.getMuseumById(id);
+        if (existing == null) {
+            throw NotFoundException.forMuseum(id);
+        }
+        museumMapper.update(existing, dto);
+        Museum saved = museumCommandService.add(existing);
+        return ResponseEntity.ok(museumMapper.map(saved));
     }
 }

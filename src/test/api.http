@@ -19,3 +19,88 @@ Accept: application/json
 ### Delete one museum - Not Found (404)
 DELETE http://localhost:8080/api/museums/9999
 Accept: application/json
+
+###
+
+### Create a new museum - Created (201)
+POST http://localhost:8080/api/museums
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "New Museum",
+  "location": "Kyiv, Ukraine",
+  "visitorCapacity": 1500,
+  "rating": 4.2,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": "museum.jpg"
+}
+
+###
+
+### Create a new museum - Bad Request (400) - validation error
+POST http://localhost:8080/api/museums
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "abc",
+  "visitorCapacity": 0,
+  "rating": 7.5,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": null
+}
+
+###
+
+### Update museum - OK (200)
+PATCH http://localhost:8080/api/museums/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Updated Museum",
+  "location": "Vienna, Austria",
+  "visitorCapacity": 2000,
+  "rating": 4.5,
+  "type": "OTHER",
+  "isPublic": false,
+  "imageFileName": "updated.jpg"
+}
+
+###
+
+### Update museum - Not Found (404)
+PATCH http://localhost:8080/api/museums/9999
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Ghost Museum",
+  "location": "Nowhere",
+  "visitorCapacity": 100,
+  "rating": 3.0,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": "ghost.jpg"
+}
+
+###
+
+### Update museum - Bad Request (400) - validation error
+PATCH http://localhost:8080/api/museums/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "abc",
+  "visitorCapacity": 0,
+  "rating": 9.0,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": null
+}

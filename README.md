@@ -153,3 +153,185 @@ Content-Type: application/json
 { "message": "Museum #9999 not found" }
 ```
 
+---
+
+## Week 3
+
+### Creating a museum – Created (201)
+
+**Request**
+
+```http
+POST http://localhost:8080/api/museums
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "New Museum",
+  "location": "Kyiv, Ukraine",
+  "visitorCapacity": 1500,
+  "rating": 4.2,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": "museum.jpg"
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{
+  "id": 35,
+  "name": "New Museum",
+  "location": "Kyiv, Ukraine",
+  "visitorCapacity": 1500,
+  "rating": 4.2,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": "museum.jpg"
+}
+```
+
+### Creating a museum – Bad Request (400)
+
+**Request**
+
+```http
+POST http://localhost:8080/api/museums
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "abc",
+  "visitorCapacity": 0,
+  "rating": 7.5,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": null
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "errors": [
+    "name must not be blank",
+    "location size must be between 5 and 300",
+    "visitorCapacity must be greater than or equal to 1",
+    "rating must be less than or equal to 5.0"
+  ]
+}
+```
+
+### Updating a museum – OK (200)
+
+**Request**
+
+```http
+PATCH http://localhost:8080/api/museums/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Updated Museum",
+  "location": "Vienna, Austria",
+  "visitorCapacity": 2000,
+  "rating": 4.5,
+  "type": "OTHER",
+  "isPublic": false,
+  "imageFileName": "updated.jpg"
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Updated Museum",
+  "location": "Vienna, Austria",
+  "visitorCapacity": 2000,
+  "rating": 4.5,
+  "type": "OTHER",
+  "isPublic": false,
+  "imageFileName": "updated.jpg"
+}
+```
+
+### Updating a museum – Not Found (404)
+
+**Request**
+
+```http
+PATCH http://localhost:8080/api/museums/9999
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Ghost Museum",
+  "location": "Nowhere",
+  "visitorCapacity": 100,
+  "rating": 3.0,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": "ghost.jpg"
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json
+
+{ "message": "Museum #9999 not found" }
+```
+
+### Updating a museum – Bad Request (400)
+
+**Request**
+
+```http
+PATCH http://localhost:8080/api/museums/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "location": "abc",
+  "visitorCapacity": 0,
+  "rating": 9.0,
+  "type": "ART",
+  "isPublic": true,
+  "imageFileName": null
+}
+```
+
+**Response**
+
+```http
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "errors": [
+    "name size must be between 2 and 200",
+    "location size must be between 5 and 300",
+    "visitorCapacity must be greater than or equal to 1",
+    "rating must be less than or equal to 5.0"
+  ]
+}
+```
+
+

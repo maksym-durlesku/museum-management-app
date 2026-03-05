@@ -8,4 +8,5 @@ import java.util.List;
 public interface ExhibitCommandService {
 
     void deleteExhibit(int id);
+    Exhibit createExhibit(Exhibit exhibit, List<Integer> museumIds);
 }
