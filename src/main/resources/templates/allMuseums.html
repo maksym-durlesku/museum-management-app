@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -97,7 +97,7 @@
 
                     </a>
 
-                    <div class="px-3 pb-3">
+                    <div class="px-3 pb-3" sec:authorize="isAuthenticated()">
                         <button type="button"
                                 class="btn btn-sm btn-danger w-100 remove-museum-button"
                                 th:attrappend="data-museum-id=${museum.museumID}">

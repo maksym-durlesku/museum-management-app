@@ -36,6 +36,8 @@ dependencies {
 	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
 	testAnnotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	runtimeOnly 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
 }
 
 dependencyManagement {

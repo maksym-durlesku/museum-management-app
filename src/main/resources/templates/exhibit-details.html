@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -89,13 +89,15 @@
 
                     <hr class="my-4">
 
-                    <form th:action="@{'/exhibits/' + ${exhibit.exhibitID} + '/delete'}" method="post">
-                        <button class="btn btn-danger w-100" type="submit"
-                                onclick="return confirm('Delete this exhibit?');">
-                            Delete Exhibit
-                        </button>
-                        <div class="small muted text-center mt-2">Action cannot be undone.</div>
-                    </form>
+                    <div sec:authorize="isAuthenticated()">
+                        <form th:action="@{'/exhibits/' + ${exhibit.exhibitID} + '/delete'}" method="post">
+                            <button class="btn btn-danger w-100" type="submit"
+                                    onclick="return confirm('Delete this exhibit?');">
+                                Delete Exhibit
+                            </button>
+                            <div class="small muted text-center mt-2">Action cannot be undone.</div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

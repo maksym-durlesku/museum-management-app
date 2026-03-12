@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -76,7 +76,6 @@
             </div>
         </div>
 
-        <!-- Grid -->
         <div class="row g-4" th:if="${!#lists.isEmpty(theExhibits)}">
             <div class="col-12 col-md-6 col-lg-3" th:each="exhibit : ${theExhibits}">
                 <a th:href="@{'/exhibits/' + ${exhibit.exhibitID}}"

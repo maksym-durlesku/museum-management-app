@@ -224,3 +224,18 @@ VALUES
 ALTER TABLE MUSEUM ALTER COLUMN museum_id RESTART WITH 36;
 ALTER TABLE EXHIBIT ALTER COLUMN exhibit_id RESTART WITH 32;
 ALTER TABLE CURATOR ALTER COLUMN curator_id RESTART WITH 37;
+
+
+--password 12345
+INSERT INTO application_users (id, name, email, password)
+VALUES (1, 'Maksym Durlesku', 'max@gmail.com', '$2a$10$uvV5oXks0aAm2dSIAwMwXO28qSsJaZoWf58A9cmWHvM2CtuDLpgCi');
+
+--password 123321
+INSERT INTO application_users (id, name, email, password)
+VALUES (2, 'Anna Smith', 'anna@gmail.com', '$2a$10$3SSGyb.o5xTNWPVapuRsP.kdGZ6gN5NByMAyzR42oxfQ.hr69rUia');
+
+--password 1234554321
+INSERT INTO application_users (id, name, email, password)
+VALUES (3, 'John Brown', 'john@gmail.com', '$2a$10$ge.jdrFvGB8qTxCEob0nxe83I570UKi8R.GcHQgw9/.txIXcnSf/C');
+
+ALTER TABLE APPLICATION_USERS ALTER COLUMN id RESTART WITH 4;

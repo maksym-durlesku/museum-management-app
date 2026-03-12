@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+
+<body class="d-flex flex-column min-vh-100 auth-page">
+<header th:replace="~{fragments/navigation :: navbar}"></header>
+
+<main class="flex-fill auth-main">
+    <div class="container">
+        <div class="auth-card">
+
+            <h1 class="auth-title">Login</h1>
+
+            <div th:if="${param.error}" class="alert alert-danger mt-3">
+                Invalid email or password.
+            </div>
+
+            <div th:if="${param.logout}" class="alert alert-success mt-3">
+                You have been logged out successfully.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="mt-4">
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Email</label>
+                    <input id="username"
+                           name="username"
+                           class="form-control auth-input"
+                           type="email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input id="password"
+                           name="password"
+                           class="form-control auth-input"
+                           type="password"
+                           placeholder="Enter your password"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 auth-btn">
+                    Log in
+                </button>
+
+            </form>
+
+            <div class="auth-links mt-3">
+                <span>Don’t have an account?</span>
+                <a th:href="@{/register}">Register</a>
+            </div>
+
+            <div class="auth-box mt-4">
+                <h6 class="mb-3">Users</h6>
+                <div class="small">max@gmail.com / 12345</div>
+                <div class="small">anna@gmail.com / 123321</div>
+                <div class="small">john@gmail.com / 1234554321</div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

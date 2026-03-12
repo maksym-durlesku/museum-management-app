@@ -334,4 +334,26 @@ Content-Type: application/json
 }
 ```
 
+---
 
+## Week 4
+
+### Seeded users (for Spring Security)
+
+The following users are created automatically via `data.sql`:
+
+- **User 1** – login: `max@gmail.com`, password: `12345`  
+- **User 2** – login: `anna@gmail.com`, password: `123321`  
+- **User 3** – login: `john@gmail.com`, password: `1234554321`  
+
+All of them can be used to log in through the custom login page at `/login`.
+
+### Example pages
+
+- **Public page (no authentication required)**:  
+  - Home page – [`http://localhost:8080/`](http://localhost:8080/)  
+  - Museums overview – [`http://localhost:8080/museums`](http://localhost:8080/museums)
+
+- **Page that requires authentication**:  
+  - Add museum form – [`http://localhost:8080/museums/add`](http://localhost:8080/museums/add)  
+  - Add exhibit form – [`http://localhost:8080/exhibits/add`](http://localhost:8080/exhibits/add)

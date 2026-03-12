@@ -19,6 +19,8 @@ removeButtons.forEach(button => {
         } else if (response.status === 404) {
             alert("Museum not found (already deleted).");
             document.querySelector(`#museum-${museumId}`)?.remove();
+        } else if (response.status === 403) {
+            alert("You must be logged in to delete a museum.");
         } else {
             alert("Error deleting museum");
         }
