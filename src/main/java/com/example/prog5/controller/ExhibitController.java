@@ -1,6 +1,8 @@
 package com.example.prog5.controller;
 
-import com.example.prog5.controller.mapper.ExhibitMapper;
+import com.example.prog5.controller.mapper.ExhibitViewModelMapper;
+import com.example.prog5.controller.viewmodel.ExhibitDetailsViewModel;
+import com.example.prog5.controller.viewmodel.ExhibitListItemViewModel;
 import com.example.prog5.controller.viewmodel.ExhibitViewModel;
 import com.example.prog5.domain.Exhibit;
 import com.example.prog5.domain.enums.ExhibitCategory;
@@ -29,13 +31,13 @@ public class ExhibitController {
     private final ExhibitCommandService commandService;
     private final ExhibitSearchService searchService;
     private final MuseumQueryService museumQueryService;
-    private final ExhibitMapper exhibitMapper;
+    private final ExhibitViewModelMapper exhibitMapper;
 
     public ExhibitController(ExhibitQueryService queryService,
                              ExhibitCommandService commandService,
                              ExhibitSearchService searchService,
                              MuseumQueryService museumQueryService,
-                             ExhibitMapper exhibitMapper) {
+                             ExhibitViewModelMapper exhibitMapper) {
         this.queryService = queryService;
         this.commandService = commandService;
         this.searchService = searchService;
@@ -49,11 +51,18 @@ public class ExhibitController {
 
         logger.debug("Listing exhibits, filter category = {}", category);
 
-        Collection<Exhibit> exhibits = (category == null)
-                ? queryService.getAllExhibits()
-                : queryService.getExhibitsByCategory(category);
+        Collection<Exhibit> exhibits;
+        if (category == null) {
+            exhibits = queryService.getAllExhibits();
+        } else {
+            exhibits = queryService.getExhibitsByCategory(category);
+        }
 
-        model.addAttribute("theExhibits", exhibits);
+        List<ExhibitListItemViewModel> exhibitViewModels = exhibits.stream()
+                .map(ExhibitListItemViewModel::from)
+                .toList();
+
+        model.addAttribute("theExhibits", exhibitViewModels);
         model.addAttribute("selectedCategory", category);
         model.addAttribute("categories", ExhibitCategory.values());
 
@@ -66,12 +75,8 @@ public class ExhibitController {
         logger.debug("Getting exhibit details for ID: {}", id);
 
         Exhibit exhibit = queryService.getExhibitById(id);
-        if (exhibit == null) {
-            logger.warn("Exhibit not found with ID: {}", id);
-            return "redirect:/exhibits";
-        }
 
-        model.addAttribute("exhibit", exhibit);
+        model.addAttribute("exhibit", ExhibitDetailsViewModel.from(exhibit));
         model.addAttribute("museums", queryService.getMuseumsForExhibit(id));
 
         return "exhibit-details";
@@ -89,7 +94,12 @@ public class ExhibitController {
     @GetMapping("/search")
     public String searchByTitle(@RequestParam String text, Model model) {
 
-        model.addAttribute("theExhibits", searchService.findByTitleContainingIgnoreCase(text));
+        List<ExhibitListItemViewModel> exhibitViewModels = searchService.findByTitleContainingIgnoreCase(text)
+                .stream()
+                .map(ExhibitListItemViewModel::from)
+                .toList();
+
+        model.addAttribute("theExhibits", exhibitViewModels);
         model.addAttribute("searchText", text);
         model.addAttribute("selectedCategory", null);
         model.addAttribute("categories", ExhibitCategory.values());
@@ -100,7 +110,12 @@ public class ExhibitController {
     @GetMapping("/expensive")
     public String getExpensiveExhibits(@RequestParam int min, Model model) {
 
-        model.addAttribute("theExhibits", searchService.findByEstimatedValueGreaterThan(min));
+        List<ExhibitListItemViewModel> exhibitViewModels = searchService.findByEstimatedValueGreaterThan(min)
+                .stream()
+                .map(ExhibitListItemViewModel::from)
+                .toList();
+
+        model.addAttribute("theExhibits", exhibitViewModels);
         model.addAttribute("minValue", min);
         model.addAttribute("selectedCategory", null);
         model.addAttribute("categories", ExhibitCategory.values());

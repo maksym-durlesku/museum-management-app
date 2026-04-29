@@ -1,0 +1,107 @@
+body {
+    background: #f6f7fb;
+}
+
+.info-hero {
+    position: relative;
+    min-height: 68vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("../images/background/information.jpg") center center / cover no-repeat;
+}
+
+.info-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.info-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+}
+
+.info-badge {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+}
+
+.info-hero-title {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.info-hero-text {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.info-card,
+.info-feature-card,
+.info-highlight {
+    padding: 2rem;
+    border-radius: 22px;
+}
+
+.info-section-title,
+.info-feature-title,
+.info-highlight h2 {
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.info-section-title {
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+}
+
+.info-main-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.info-number {
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.info-feature-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.info-highlight {
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.info-highlight p {
+    color: rgba(31, 41, 55, 0.8);
+    line-height: 1.7;
+}
+
+@media (max-width: 991px) {
+    .info-card,
+    .info-feature-card,
+    .info-highlight {
+        padding: 1.5rem;
+    }
+
+    .info-main-title {
+        font-size: 2rem;
+    }
+}

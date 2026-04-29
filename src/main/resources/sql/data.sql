@@ -1,48 +1,62 @@
 
+-- password 12345
+INSERT INTO application_users (id, name, email, password, role)
+VALUES (1, 'Maksym Durlesku', 'max@gmail.com', '$2a$10$uvV5oXks0aAm2dSIAwMwXO28qSsJaZoWf58A9cmWHvM2CtuDLpgCi', 'ADMIN');
 
-INSERT INTO museum (museum_id, name, location, established_date, visitor_capacity, rating, image_url, is_public, type, image_file_name)
+-- password 123321
+INSERT INTO application_users (id, name, email, password, role)
+VALUES (2, 'Anna Smith', 'anna@gmail.com', '$2a$10$3SSGyb.o5xTNWPVapuRsP.kdGZ6gN5NByMAyzR42oxfQ.hr69rUia', 'USER');
+
+-- password 1234554321
+INSERT INTO application_users (id, name, email, password, role)
+VALUES (3, 'John Brown', 'john@gmail.com', '$2a$10$ge.jdrFvGB8qTxCEob0nxe83I570UKi8R.GcHQgw9/.txIXcnSf/C', 'USER');
+
+ALTER TABLE APPLICATION_USERS ALTER COLUMN id RESTART WITH 4;
+
+
+INSERT INTO museum (museum_id, name, location, established_date, visitor_capacity, rating, image_url, is_public, type, image_file_name,owner_id)
 VALUES
-    (1, 'State Hermitage Museum', 'St. Petersburg, Russia', '1764-12-07', 5000, 4.8, 'hermitage.jpg', TRUE, 'ART', 'hermitage.jpg'),
-    (2, 'Louvre Museum', 'Paris, France', '1793-08-10', 9000, 4.7, 'louvre.jpg', TRUE, 'ART', 'louvre.jpg'),
-    (3, 'Metropolitan Museum of Art', 'New York, USA', '1872-04-13', 6500, 4.6, 'met.jpg', TRUE, 'ART', 'met.jpg'),
-    (4, 'British Museum', 'London, UK', '1753-01-15', 8000, 4.5, 'british.jpg', TRUE, 'HISTORY', 'british.jpg'),
-    (5, 'Smithsonian National Museum of Natural History', 'Washington D.C., USA', '1910-06-11', 7500, 4.4, 'smithsonian.jpg', TRUE, 'SCIENCE', 'smithsonian.jpg'),
+    (1, 'State Hermitage Museum', 'St. Petersburg, Russia', '1764-12-07', 5000, 4.8, 'hermitage.jpg', TRUE, 'ART', 'hermitage.jpg', 1),
+    (2, 'Louvre Museum', 'Paris, France', '1793-08-10', 9000, 4.7, 'louvre.jpg', TRUE, 'ART', 'louvre.jpg', 2),
+    (3, 'Metropolitan Museum of Art', 'New York, USA', '1872-04-13', 6500, 4.6, 'met.jpg', TRUE, 'ART', 'met.jpg', 3),
+    (4, 'British Museum', 'London, UK', '1753-01-15', 8000, 4.5, 'british.jpg', TRUE, 'HISTORY', 'british.jpg', 1),
+    (5, 'Smithsonian National Museum of Natural History', 'Washington D.C., USA', '1910-06-11', 7500, 4.4, 'smithsonian.jpg', TRUE, 'SCIENCE', 'smithsonian.jpg', 2),
 
-    (6, 'Museo del Prado', 'Madrid, Spain', '1819-11-19', 7000, 4.7, 'prado.jpg', TRUE, 'ART', 'prado.jpg'),
-    (7, 'Uffizi Gallery', 'Florence, Italy', '1581-01-01', 4000, 4.6, 'uffizi.jpg', TRUE, 'ART', 'uffizi.jpg'),
-    (8, 'Tate Modern', 'London, UK', '2000-05-12', 6000, 4.5, 'tate.jpg', TRUE, 'ART', 'tate.jpg'),
-    (9, 'Rijksmuseum', 'Amsterdam, Netherlands', '1800-05-31', 5500, 4.6, 'rijks.jpg', TRUE, 'ART', 'rijks.jpg'),
-    (10, 'Van Gogh Museum', 'Amsterdam, Netherlands', '1973-06-02', 3000, 4.7, 'vangogh.jpg', TRUE, 'ART', 'vangogh.jpg'),
+    (6, 'Museo del Prado', 'Madrid, Spain', '1819-11-19', 7000, 4.7, 'prado.jpg', TRUE, 'ART', 'prado.jpg', 3),
+    (7, 'Uffizi Gallery', 'Florence, Italy', '1581-01-01', 4000, 4.6, 'uffizi.jpg', TRUE, 'ART', 'uffizi.jpg', 1),
+    (8, 'Tate Modern', 'London, UK', '2000-05-12', 6000, 4.5, 'tate.jpg', TRUE, 'ART', 'tate.jpg', 2),
+    (9, 'Rijksmuseum', 'Amsterdam, Netherlands', '1800-05-31', 5500, 4.6, 'rijks.jpg', TRUE, 'ART', 'rijks.jpg', 3),
+    (10, 'Van Gogh Museum', 'Amsterdam, Netherlands', '1973-06-02', 3000, 4.7, 'vangogh.jpg', TRUE, 'ART', 'vangogh.jpg', 1),
 
-    (11, 'National Gallery of Art', 'Washington D.C., USA', '1937-03-17', 4500, 4.4, 'nga.jpg', TRUE, 'ART', 'nga.jpg'),
-    (12, 'Musee d Orsay', 'Paris, France', '1986-12-09', 3500, 4.6, 'orsay.jpg', TRUE, 'ART', 'orsay.jpg'),
-    (13, 'Kunsthistorisches Museum', 'Vienna, Austria', '1891-10-17', 4200, 4.5, 'khm.jpg', TRUE, 'ART', 'khm.jpg'),
+    (11, 'National Gallery of Art', 'Washington D.C., USA', '1937-03-17', 4500, 4.4, 'nga.jpg', TRUE, 'ART', 'nga.jpg', 2),
+    (12, 'Musee d Orsay', 'Paris, France', '1986-12-09', 3500, 4.6, 'orsay.jpg', TRUE, 'ART', 'orsay.jpg', 3),
+    (13, 'Kunsthistorisches Museum', 'Vienna, Austria', '1891-10-17', 4200, 4.5, 'khm.jpg', TRUE, 'ART', 'khm.jpg', 1),
 
-    (14, 'National Museum of China', 'Beijing, China', '1959-10-01', 10000, 4.4, 'china.jpg', TRUE, 'HISTORY', 'china.jpg'),
-    (15, 'Acropolis Museum', 'Athens, Greece', '2009-06-20', 3500, 4.7, 'acropolis.jpg', TRUE, 'HISTORY', 'acropolis.jpg'),
-    (16, 'Pergamon Museum', 'Berlin, Germany', '1930-10-18', 6000, 4.6, 'pergamon.jpg', TRUE, 'HISTORY', 'pergamon.jpg'),
-    (17, 'National WWII Museum', 'New Orleans, USA', '2000-06-06', 3800, 4.8, 'ww2.jpg', TRUE, 'HISTORY', 'ww2.jpg'),
-    (18, 'Topkapi Palace Museum', 'Istanbul, Turkey', '1924-04-03', 4500, 4.6, 'topkapi.jpg', TRUE, 'HISTORY', 'topkapi.jpg'),
-    (19, 'Egyptian Museum', 'Cairo, Egypt', '1902-11-15', 5000, 4.5, 'egypt.jpg', TRUE, 'HISTORY', 'egypt.jpg'),
-    (20, 'Warsaw Uprising Museum', 'Warsaw, Poland', '2004-07-31', 3000, 4.7, 'warsaw.jpg', TRUE, 'HISTORY', 'warsaw.jpg'),
-    (21, 'Vatican Museums', 'Vatican City', '1506-01-01', 12000, 4.8, 'vatican.jpg', TRUE, 'HISTORY', 'vatican.jpg'),
+    (14, 'National Museum of China', 'Beijing, China', '1959-10-01', 10000, 4.4, 'china.jpg', TRUE, 'HISTORY', 'china.jpg', 2),
+    (15, 'Acropolis Museum', 'Athens, Greece', '2009-06-20', 3500, 4.7, 'acropolis.jpg', TRUE, 'HISTORY', 'acropolis.jpg', 3),
+    (16, 'Pergamon Museum', 'Berlin, Germany', '1930-10-18', 6000, 4.6, 'pergamon.jpg', TRUE, 'HISTORY', 'pergamon.jpg', 1),
+    (17, 'National WWII Museum', 'New Orleans, USA', '2000-06-06', 3800, 4.8, 'ww2.jpg', TRUE, 'HISTORY', 'ww2.jpg', 2),
+    (18, 'Topkapi Palace Museum', 'Istanbul, Turkey', '1924-04-03', 4500, 4.6, 'topkapi.jpg', TRUE, 'HISTORY', 'topkapi.jpg', 3),
+    (19, 'Egyptian Museum', 'Cairo, Egypt', '1902-11-15', 5000, 4.5, 'egypt.jpg', TRUE, 'HISTORY', 'egypt.jpg', 1),
+    (20, 'Warsaw Uprising Museum', 'Warsaw, Poland', '2004-07-31', 3000, 4.7, 'warsaw.jpg', TRUE, 'HISTORY', 'warsaw.jpg', 2),
+    (21, 'Vatican Museums', 'Vatican City', '1506-01-01', 12000, 4.8, 'vatican.jpg', TRUE, 'HISTORY', 'vatican.jpg', 3),
 
-    (22, 'Deutsches Museum', 'Munich, Germany', '1903-06-28', 9000, 4.6, 'deutsches.jpg', TRUE, 'SCIENCE', 'deutsches.jpg'),
-    (23, 'Science Museum London', 'London, UK', '1857-12-12', 8500, 4.5, 'science_london.jpg', TRUE, 'SCIENCE', 'science_london.jpg'),
-    (24, 'Exploratorium', 'San Francisco, USA', '1969-09-01', 4000, 4.6, 'explora.jpg', TRUE, 'SCIENCE', 'explora.jpg'),
-    (25, 'Museum of Science and Industry', 'Chicago, USA', '1933-07-01', 7500, 4.5, 'msi.jpg', TRUE, 'SCIENCE', 'msi.jpg'),
-    (26, 'Cité des Sciences et de l Industrie', 'Paris, France', '1986-03-13', 9000, 4.4, 'cite.jpg', TRUE, 'SCIENCE', 'cite.jpg'),
-    (27, 'Ontario Science Centre', 'Toronto, Canada', '1969-09-26', 5000, 4.3, 'ontario.jpg', TRUE, 'SCIENCE', 'ontario.jpg'),
-    (28, 'Technorama', 'Winterthur, Switzerland', '1982-05-01', 3500, 4.6, 'technorama.jpg', TRUE, 'SCIENCE', 'technorama.jpg'),
+    (22, 'Deutsches Museum', 'Munich, Germany', '1903-06-28', 9000, 4.6, 'deutsches.jpg', TRUE, 'SCIENCE', 'deutsches.jpg', 1),
+    (23, 'Science Museum London', 'London, UK', '1857-12-12', 8500, 4.5, 'science_london.jpg', TRUE, 'SCIENCE', 'science_london.jpg', 2),
+    (24, 'Exploratorium', 'San Francisco, USA', '1969-09-01', 4000, 4.6, 'explora.jpg', TRUE, 'SCIENCE', 'explora.jpg', 3),
+    (25, 'Museum of Science and Industry', 'Chicago, USA', '1933-07-01', 7500, 4.5, 'msi.jpg', TRUE, 'SCIENCE', 'msi.jpg', 1),
+    (26, 'Cité des Sciences et de l Industrie', 'Paris, France', '1986-03-13', 9000, 4.4, 'cite.jpg', TRUE, 'SCIENCE', 'cite.jpg', 2),
+    (27, 'Ontario Science Centre', 'Toronto, Canada', '1969-09-26', 5000, 4.3, 'ontario.jpg', TRUE, 'SCIENCE', 'ontario.jpg', 3),
+    (28, 'Technorama', 'Winterthur, Switzerland', '1982-05-01', 3500, 4.6, 'technorama.jpg', TRUE, 'SCIENCE', 'technorama.jpg', 1),
 
-    (29, 'Computer History Museum', 'Mountain View, USA', '1996-01-01', 3000, 4.7, 'chm.jpg', TRUE, 'TECHNOLOGY', 'chm.jpg'),
-    (30, 'Museum of Science and Technology', 'Ottawa, Canada', '1967-11-01', 4500, 4.5, 'ottawa_tech.jpg', TRUE, 'TECHNOLOGY', 'ottawa_tech.jpg'),
-    (31, 'Tech Museum of Innovation', 'San Jose, USA', '1998-10-31', 5000, 4.4, 'techmuseum.jpg', TRUE, 'TECHNOLOGY', 'techmuseum.jpg'),
-    (32, 'Ars Electronica Center', 'Linz, Austria', '1996-09-02', 2500, 4.6, 'aec.jpg', TRUE, 'TECHNOLOGY', 'aec.jpg'),
+    (29, 'Computer History Museum', 'Mountain View, USA', '1996-01-01', 3000, 4.7, 'chm.jpg', TRUE, 'TECHNOLOGY', 'chm.jpg', 2),
+    (30, 'Museum of Science and Technology', 'Ottawa, Canada', '1967-11-01', 4500, 4.5, 'ottawa_tech.jpg', TRUE, 'TECHNOLOGY', 'ottawa_tech.jpg', 3),
+    (31, 'Tech Museum of Innovation', 'San Jose, USA', '1998-10-31', 5000, 4.4, 'techmuseum.jpg', TRUE, 'TECHNOLOGY', 'techmuseum.jpg', 1),
+    (32, 'Ars Electronica Center', 'Linz, Austria', '1996-09-02', 2500, 4.6, 'aec.jpg', TRUE, 'TECHNOLOGY', 'aec.jpg', 2),
 
-    (33, 'Museum of Ice Cream', 'New York, USA', '2016-07-01', 1500, 4.2, 'icecream.jpg', TRUE, 'OTHER', 'icecream.jpg'),
-    (34, 'Guinness World Records Museum', 'Copenhagen, Denmark', '1985-01-01', 2000, 3.9, 'guinness.jpg', TRUE, 'OTHER', 'guinness.jpg'),
-    (35, 'House of Music', 'Vienna, Austria', '2000-06-15', 1800, 4.3, 'housemusic.jpg', TRUE, 'OTHER', 'housemusic.jpg');
+    (33, 'Museum of Ice Cream', 'New York, USA', '2016-07-01', 1500, 4.2, 'icecream.jpg', TRUE, 'OTHER', 'icecream.jpg', 3),
+    (34, 'Guinness World Records Museum', 'Copenhagen, Denmark', '1985-01-01', 2000, 3.9, 'guinness.jpg', TRUE, 'OTHER', 'guinness.jpg', 1),
+    (35, 'House of Music', 'Vienna, Austria', '2000-06-15', 1800, 4.3, 'housemusic.jpg', TRUE, 'OTHER', 'housemusic.jpg', 2);
 
 
 INSERT INTO exhibit (exhibit_id, title, description, creation_date, number_of_items, estimated_value, image_url, is_on_display, category, image_file_name)
@@ -224,18 +238,3 @@ VALUES
 ALTER TABLE MUSEUM ALTER COLUMN museum_id RESTART WITH 36;
 ALTER TABLE EXHIBIT ALTER COLUMN exhibit_id RESTART WITH 32;
 ALTER TABLE CURATOR ALTER COLUMN curator_id RESTART WITH 37;
-
-
---password 12345
-INSERT INTO application_users (id, name, email, password)
-VALUES (1, 'Maksym Durlesku', 'max@gmail.com', '$2a$10$uvV5oXks0aAm2dSIAwMwXO28qSsJaZoWf58A9cmWHvM2CtuDLpgCi');
-
---password 123321
-INSERT INTO application_users (id, name, email, password)
-VALUES (2, 'Anna Smith', 'anna@gmail.com', '$2a$10$3SSGyb.o5xTNWPVapuRsP.kdGZ6gN5NByMAyzR42oxfQ.hr69rUia');
-
---password 1234554321
-INSERT INTO application_users (id, name, email, password)
-VALUES (3, 'John Brown', 'john@gmail.com', '$2a$10$ge.jdrFvGB8qTxCEob0nxe83I570UKi8R.GcHQgw9/.txIXcnSf/C');
-
-ALTER TABLE APPLICATION_USERS ALTER COLUMN id RESTART WITH 4;

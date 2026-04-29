@@ -1,3 +1,5 @@
+import { csrfHeaderName, csrfToken } from "./csrf.js";
+
 const addMuseumForm = document.querySelector('#add-museum-form');
 
 if (addMuseumForm) {
@@ -35,7 +37,8 @@ if (addMuseumForm) {
                 body: JSON.stringify(jsonObj),
                 headers: {
                     'Accept': 'application/json',
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    [csrfHeaderName]: csrfToken
                 }
             });
 

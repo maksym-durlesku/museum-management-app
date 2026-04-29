@@ -10,4 +10,9 @@ public class HomeController {
     public String index() {
         return "index";
     }
+
+    @GetMapping("/information")
+    public String information() {
+        return "information";
+    }
 }

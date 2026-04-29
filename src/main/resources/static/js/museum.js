@@ -1,3 +1,5 @@
+import { csrfHeaderName, csrfToken } from "./csrf.js";
+
 const loadButton = document.querySelector('#load-exhibits');
 if (loadButton) {
     const museumId = loadButton.getAttribute('data-museum-id');
@@ -59,7 +61,8 @@ if (saveBtn) {
                 body: JSON.stringify(jsonObj),
                 headers: {
                     "Accept": "application/json",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    [csrfHeaderName]: csrfToken
                 }
             });
             if (response.ok) {

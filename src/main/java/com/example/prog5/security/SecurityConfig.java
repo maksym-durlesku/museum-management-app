@@ -4,12 +4,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity
 class SecurityConfig {
     @Bean
     PasswordEncoder bcrypt() {
@@ -21,7 +23,7 @@ class SecurityConfig {
         return security
                 .authorizeHttpRequests(requests -> {
                     requests.requestMatchers(HttpMethod.GET,
-                                    "/", "/museums/**", "/exhibits/**", "/api/museums/*/exhibits", "/register")
+                                    "/", "/information","/museums/**", "/exhibits/**", "/api/museums/*/exhibits", "/register")
                             .permitAll();
 
                     requests.requestMatchers(HttpMethod.GET,
@@ -42,7 +44,6 @@ class SecurityConfig {
                         }
                     });
                 })
-                .csrf(csrf -> csrf.disable())
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .build();
     }

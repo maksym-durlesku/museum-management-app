@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>All Exhibits</title>
+    <th:block th:insert="~{fragments/heading :: heading('All Exhibits')}"/>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link rel="stylesheet" th:href="@{/css/common.css}">
     <link rel="stylesheet" th:href="@{/css/exhibits.css}">
 </head>
@@ -40,7 +39,7 @@
                                         th:selected="${selectedCategory != null and selectedCategory.name() == cat.name()}">
                                 </option>
                             </select>
-                            <button type="submit" class="btn btn-primary px-4">Apply</button>
+                            <button type="submit" class="btn btn-outline-dark px-4">Apply</button>
                         </div>
                     </form>
                 </div>
@@ -78,33 +77,30 @@
 
         <div class="row g-4" th:if="${!#lists.isEmpty(theExhibits)}">
             <div class="col-12 col-md-6 col-lg-3" th:each="exhibit : ${theExhibits}">
-                <a th:href="@{'/exhibits/' + ${exhibit.exhibitID}}"
+                <a th:href="@{'/exhibits/' + ${exhibit.id()}}"
                    class="text-decoration-none d-block h-100">
 
                     <div class="card exhibit-card h-100">
                         <div class="exhibit-thumb">
                             <img class="exhibit-img"
-                                 th:src="${#strings.startsWith(exhibit.imageFileName, 'http')
-           ? exhibit.imageFileName
-           : '/images/exhibits/' + exhibit.imageFileName}"
-                                 th:alt="${exhibit.title}">
+                                 th:src="${#strings.startsWith(exhibit.imageFileName(), 'http')
+                                    ? exhibit.imageFileName()
+                                    : '/images/exhibits/' + exhibit.imageFileName()}"
+                                 th:alt="${exhibit.title()}">
 
                             <div class="exhibit-badges">
-                <span class="badge text-bg-light">
-                  <span th:text="${exhibit.category}">CATEGORY</span>
-                </span>
+                                <span class="badge text-bg-light">
+                                    <span th:text="${exhibit.category()}">CATEGORY</span>
+                                </span>
                             </div>
                         </div>
 
                         <div class="card-body">
-                            <h6 class="fw-bold mb-1 text-body" th:text="${exhibit.title}">Title</h6>
-                            <div class="muted small">
-                                ID: <span th:text="${exhibit.exhibitID}">0</span>
-                            </div>
+                            <h6 class="fw-bold mb-1 text-body" th:text="${exhibit.title()}">Title</h6>
                         </div>
 
                         <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-                            <span class="btn btn-sm btn-primary w-100">Open details</span>
+                            <span class="btn btn-sm btn-dark w-100">Open details</span>
                         </div>
                     </div>
 

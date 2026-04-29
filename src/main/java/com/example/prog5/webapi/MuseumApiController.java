@@ -2,19 +2,19 @@ package com.example.prog5.webapi;
 
 import com.example.prog5.domain.Museum;
 import com.example.prog5.domain.exception.NotFoundException;
-import com.example.prog5.service.MuseumServiceSpringDataImpl;
+import com.example.prog5.security.CustomUser;
 import com.example.prog5.service.interfaces.museum.MuseumCommandService;
 import com.example.prog5.service.interfaces.museum.MuseumQueryService;
 import com.example.prog5.webapi.dto.*;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("/api/museums")
 public class MuseumApiController {
 
@@ -47,9 +47,14 @@ public class MuseumApiController {
     }
 
     @PostMapping
-    public ResponseEntity<MuseumDto> add(@RequestBody @Valid AddMuseumDto addMuseumDto) {
+    public ResponseEntity<MuseumDto> add(@AuthenticationPrincipal final CustomUser currentUser,
+                                         @RequestBody @Valid AddMuseumDto addMuseumDto) {
         Museum museum = museumMapper.map(addMuseumDto);
-        Museum saved = museumCommandService.add(museum);
+        Museum saved = museumCommandService.createMuseum(
+                currentUser.getUserId(),
+                museum,
+                addMuseumDto.exhibitIds()
+        );
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(museumMapper.map(saved));
     }
@@ -62,7 +67,7 @@ public class MuseumApiController {
             throw NotFoundException.forMuseum(id);
         }
         museumMapper.update(existing, dto);
-        Museum saved = museumCommandService.add(existing);
+        Museum saved = museumCommandService.update(id, existing);
         return ResponseEntity.ok(museumMapper.map(saved));
     }
 }

@@ -44,6 +44,10 @@ public class Museum {
     @Column(name = "image_file_name")
     private String imageFileName;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id", referencedColumnName = "id")
+    private ApplicationUser owner;
+
     @OneToMany(mappedBy = "museum", fetch = FetchType.LAZY)
     private List<ExhibitMuseum> exhibitMuseums = new ArrayList<>();
 
@@ -81,6 +85,14 @@ public class Museum {
 
     public String getImageFileName() { return imageFileName; }
     public void setImageFileName(String imageFileName) { this.imageFileName = imageFileName; }
+
+    public ApplicationUser getOwner() {
+        return owner;
+    }
+
+    public void setOwner(final ApplicationUser owner) {
+        this.owner = owner;
+    }
 
     public List<ExhibitMuseum> getExhibitMuseums() { return exhibitMuseums; }
 

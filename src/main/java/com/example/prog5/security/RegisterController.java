@@ -1,12 +1,10 @@
 package com.example.prog5.security;
 
 import com.example.prog5.controller.viewmodel.RegisterViewModel;
-import com.example.prog5.domain.ApplicationUser;
-import com.example.prog5.repository.ApplicationUserJpaRepository;
+import com.example.prog5.service.interfaces.user.ApplicationUserCommandService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,13 +16,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/register")
 public class RegisterController {
 
-    private final ApplicationUserJpaRepository applicationUserJpaRepository;
-    private final PasswordEncoder passwordEncoder;
+    private final ApplicationUserCommandService applicationUserCommandService;
 
-    public RegisterController(final ApplicationUserJpaRepository applicationUserJpaRepository,
-                              final PasswordEncoder passwordEncoder) {
-        this.applicationUserJpaRepository = applicationUserJpaRepository;
-        this.passwordEncoder = passwordEncoder;
+    public RegisterController(final ApplicationUserCommandService applicationUserCommandService) {
+        this.applicationUserCommandService = applicationUserCommandService;
     }
 
     @GetMapping
@@ -37,7 +32,7 @@ public class RegisterController {
                            final BindingResult bindingResult,
                            final HttpServletRequest request) {
 
-        if (applicationUserJpaRepository.existsByEmail(registerUser.getEmail())) {
+        if (applicationUserCommandService.emailExists(registerUser.getEmail())) {
             bindingResult.rejectValue("email", "email.exists", "This email is already in use");
         }
 
@@ -45,12 +40,7 @@ public class RegisterController {
             return "register";
         }
 
-        final ApplicationUser applicationUser = new ApplicationUser();
-        applicationUser.setName(registerUser.getName());
-        applicationUser.setEmail(registerUser.getEmail());
-        applicationUser.setPassword(passwordEncoder.encode(registerUser.getPassword()));
-
-        applicationUserJpaRepository.save(applicationUser);
+        applicationUserCommandService.registerUser(registerUser);
 
         try {
             request.login(registerUser.getEmail(), registerUser.getPassword());

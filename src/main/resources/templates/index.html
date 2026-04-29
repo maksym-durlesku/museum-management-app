@@ -10,30 +10,39 @@
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100 home-page">
 <header th:replace="~{fragments/navigation :: navbar}"></header>
 
 <main class="flex-fill">
     <section class="hero d-flex align-items-center">
-        <div class="container text-white py-5">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content text-white py-5">
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-7">
-                    <h1 class="display-3 fw-bold mb-3">
-                        Welcome to Museum Management System
-                    </h1>
+                    <div class="hero-text-block fade-up">
 
-                    <div class="d-flex flex-wrap gap-2">
-                        <a class="btn btn-outline-light btn-lg px-4" th:href="@{/museums}">
-                            Explore museums
-                        </a>
-                        <a class="btn btn-outline-light btn-lg px-4" th:href="@{/exhibits}">
-                            Browse exhibits
-                        </a>
+                        <h1 class="display-3 fw-bold mb-3 hero-title">
+                            Welcome to Museum Management System
+                        </h1>
+
+                        <p class="hero-description mb-4">
+                            Discover museums, explore exhibits, and manage collections in one elegant platform.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-outline-light btn-lg px-4 hero-btn" th:href="@{/museums}">
+                                Explore museums
+                            </a>
+                            <a class="btn btn-outline-light btn-lg px-4 hero-btn" th:href="@{/exhibits}">
+                                Browse exhibits
+                            </a>
+                        </div>
                     </div>
                 </div>
 
                 <div class="col-12 col-lg-5">
-                    <div class="row g-3">
+                    <div class="row g-3 fade-up fade-delay">
                         <div class="col-12 col-md-4 col-lg-12">
                             <div class="hero-stat">
                                 <div class="hero-stat-value">500+</div>

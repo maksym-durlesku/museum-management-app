@@ -19,11 +19,8 @@ public class UserDetailServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(final String username)
             throws UsernameNotFoundException {
-        final ApplicationUser applicationUser = applicationUserJpaRepository.findByEmail(username)
+        return applicationUserJpaRepository.findByEmail(username)
+                .map(CustomUser::forApplicationUser)
                 .orElseThrow(() -> new UsernameNotFoundException(username));
-
-        return User.withUsername(applicationUser.getName())
-                .password(applicationUser.getPassword())
-                .build();
     }
 }

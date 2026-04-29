@@ -5,7 +5,7 @@ import com.example.prog5.controller.viewmodel.ExhibitViewModel;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ExhibitMapper {
+public class ExhibitViewModelMapper {
 
     public Exhibit toEntity(ExhibitViewModel vm) {
 

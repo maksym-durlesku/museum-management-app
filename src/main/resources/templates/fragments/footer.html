@@ -2,16 +2,19 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<footer th:fragment="footer" class="bg-dark text-light py-4">
+<footer th:fragment="footer" class="custom-footer">
   <div class="container text-center">
-    <p class="mb-1">
+
+    <p class="footer-text mb-2">
       &copy; 2025 Museum Management. All rights reserved.
     </p>
-    <p class="mb-0">
-      <a href="#" class="text-light me-3">About</a>
-      <a href="#" class="text-light me-3">Contact</a>
-      <a href="#" class="text-light">Privacy Policy</a>
-    </p>
+
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+
   </div>
 </footer>
 

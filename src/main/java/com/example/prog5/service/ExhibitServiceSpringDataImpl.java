@@ -43,13 +43,14 @@ public class ExhibitServiceSpringDataImpl
 
     @Override
     public Exhibit getExhibitById(int id) {
-        return exhibitJpaRepository.findByIdWithMuseums(id).orElse(null);
+        return exhibitJpaRepository.findByIdWithMuseums(id)
+                .orElseThrow(() -> NotFoundException.forExhibit(id));
     }
 
     @Override
     public List<Museum> getMuseumsForExhibit(int exhibitId) {
-        Exhibit exhibit = exhibitJpaRepository.findByIdWithMuseums(exhibitId).orElse(null);
-        if (exhibit == null) return List.of();
+        Exhibit exhibit = exhibitJpaRepository.findByIdWithMuseums(exhibitId)
+                .orElseThrow(() -> NotFoundException.forExhibit(exhibitId));
 
         return exhibit.getExhibitMuseums()
                 .stream()
@@ -60,8 +61,8 @@ public class ExhibitServiceSpringDataImpl
 
     @Override
     public void deleteExhibit(int id) {
-        Exhibit exhibit = exhibitJpaRepository.findById(id).orElse(null);
-        if (exhibit == null) return;
+        Exhibit exhibit = exhibitJpaRepository.findById(id)
+                .orElseThrow(() -> NotFoundException.forExhibit(id));
 
         exhibitMuseumJpaRepository.deleteByExhibit_ExhibitID(id);
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:insert="~{fragments/heading :: heading('Information')}"/>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/information.css}">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragments/navigation :: navbar}"></header>
+
+<main class="flex-fill">
+
+    <section class="info-hero">
+        <div class="info-hero-overlay"></div>
+
+        <div class="container info-hero-content text-center text-white">
+            <div class="info-badge">Museum Management</div>
+
+            <h1 class="info-hero-title">
+                Discover the purpose behind the platform
+            </h1>
+
+            <p class="info-hero-text">
+                This page gives a quick overview of what the Museum Management website does,
+                why it was created, and how it helps users explore museums and exhibits more easily.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-lg-6">
+                    <div class="soft-card info-card h-100">
+                        <h2 class="info-section-title">What is Museum Management?</h2>
+                        <p>
+                            Museum Management is a web platform where users can browse museums,
+                            discover exhibits, and open detailed pages with important information.
+                        </p>
+                        <p class="mb-0">
+                            The goal is to present museum collections in a simple, modern, and organised way.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <div class="soft-card info-card h-100">
+                        <h2 class="info-section-title">Why was it created?</h2>
+                        <p>
+                            Museums hold important artistic, cultural, historical, and scientific value.
+                            This platform makes that information easier to access and manage.
+                        </p>
+                        <p class="mb-0">
+                            It also demonstrates how a structured web application can combine design,
+                            usability, and clear architecture in one project.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-4">
+                <h2 class="info-main-title">Main features</h2>
+                <p class="muted mb-0">Key things users can do on the platform.</p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="soft-card info-feature-card h-100">
+                        <div class="info-number">01</div>
+                        <h3 class="info-feature-title">Explore museums</h3>
+                        <p class="mb-0">
+                            View museums, filter them by type, and open detailed museum pages.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="soft-card info-feature-card h-100">
+                        <div class="info-number">02</div>
+                        <h3 class="info-feature-title">Browse exhibits</h3>
+                        <p class="mb-0">
+                            Search exhibits, filter them by category, and read detailed exhibit information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="soft-card info-feature-card h-100">
+                        <div class="info-number">03</div>
+                        <h3 class="info-feature-title">Manage content</h3>
+                        <p class="mb-0">
+                            Logged-in users can add data, while authorized users can update museum information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-highlight">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-8">
+                        <h2 class="mb-3">Designed to be clear, simple, and useful</h2>
+                        <p class="mb-0">
+                            The platform is built to make museum information easy to view and manage.
+                            It focuses on clarity, good structure, and a clean user experience.
+                        </p>
+                    </div>
+                    <div class="col-12 col-lg-4 text-lg-end">
+                        <a th:href="@{/museums}" class="btn btn-outline-dark px-4 fw-semibold">Explore museums</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

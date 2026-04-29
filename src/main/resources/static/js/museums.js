@@ -1,3 +1,5 @@
+import { csrfHeaderName, csrfToken } from "./csrf.js";
+
 const removeButtons = document.querySelectorAll('.remove-museum-button');
 removeButtons.forEach(button => {
     const museumId = button.getAttribute('data-museum-id');
@@ -11,7 +13,8 @@ removeButtons.forEach(button => {
         const response = await fetch(`/api/museums/${museumId}`, {
             method: 'DELETE',
             headers: {
-                'Accept': 'application/json'
+                'Accept': 'application/json',
+                [csrfHeaderName]: csrfToken
             }
         });
         if (response.status === 204) {

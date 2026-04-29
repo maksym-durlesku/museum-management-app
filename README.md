@@ -357,3 +357,72 @@ All of them can be used to log in through the custom login page at `/login`.
 - **Page that requires authentication**:  
   - Add museum form – [`http://localhost:8080/museums/add`](http://localhost:8080/museums/add)  
   - Add exhibit form – [`http://localhost:8080/exhibits/add`](http://localhost:8080/exhibits/add)
+
+---
+
+## Week 5
+
+### Seeded users
+
+The following users are inserted in the seeding step (`data.sql`):
+
+- **Maksym Durlesku**  
+  - Login: `max@gmail.com`  
+  - Password: `12345`  
+  - Role: `ADMIN`
+- **Anna Smith**  
+  - Login: `anna@gmail.com`  
+  - Password: `123321`  
+  - Role: `USER`
+- **John Brown**  
+  - Login: `john@gmail.com`  
+  - Password: `1234554321`  
+  - Role: `USER`
+
+### Roles and access overview
+
+This application uses 3 user categories: unauthenticated users, `USER`, and `ADMIN`.
+
+- **Unauthenticated users**
+  - Can open public pages like `/`, `/information`, `/museums/**`, `/exhibits/**`, and `GET /api/museums/{id}/exhibits`.
+  - Cannot access protected actions (create/update/delete museums, add forms, logout); protected requests are redirected to `/login` (or return `403` for API calls).
+
+- **USER**
+  - Can log in and create new museums. Newly created museums are automatically linked to the logged-in user as owner.
+  - Can update/delete only museums they own.
+  - Can open authenticated UI actions such as Add Museum (`/museums/add`) and Add Exhibit (`/exhibits/add`).
+
+- **ADMIN**
+  - Can do everything a `USER` can.
+  - Can update/delete any museum, including museums owned by other users.
+
+### Information hidden from unauthenticated users
+
+For guests, the UI hides authenticated actions in the navigation bar:
+
+- Add Exhibit link: `/exhibits/add`
+- Add Museums link: `/museums/add`
+- Logout button
+
+When not authenticated, only Login and Register links are shown:
+
+- Login: `/login`
+- Register: `/register`
+
+### User relation to other entities and update rules
+
+The persisted user entity is `ApplicationUser`.  
+The selected complex-authorization entity is `Museum`:
+
+- `ApplicationUser` (one) - `Museum` (many) via the museum `owner` relation.
+- During museum creation, the logged-in user is set as the owner automatically.
+- Museum information (list/details) is accessible to all users, including unauthenticated users (`/museums` and `/museums/{id}`).
+- Update/delete permissions are checked by ownership + role:
+  - owner of the museum -> allowed
+  - `ADMIN` - allowed
+  - other authenticated users - denied
+
+Reference pages:
+
+- Museums list: [`http://localhost:8080/museums`](http://localhost:8080/museums)
+- Museum details: [`http://localhost:8080/museums/{id}`](http://localhost:8080/museums/1)

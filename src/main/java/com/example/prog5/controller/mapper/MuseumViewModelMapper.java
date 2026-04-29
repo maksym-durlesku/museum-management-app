@@ -5,7 +5,7 @@ import com.example.prog5.controller.viewmodel.MuseumViewModel;
 import org.springframework.stereotype.Component;
 
 @Component
-public class MuseumMapper {
+public class MuseumViewModelMapper {
 
     public Museum toEntity(MuseumViewModel vm) {
 

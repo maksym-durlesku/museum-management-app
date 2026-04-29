@@ -2,7 +2,6 @@ package com.example.prog5.repository;
 
 import com.example.prog5.domain.Museum;
 import com.example.prog5.domain.enums.MuseumType;
-import org.springframework.context.annotation.Profile;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
