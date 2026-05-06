@@ -426,3 +426,53 @@ Reference pages:
 
 - Museums list: [`http://localhost:8080/museums`](http://localhost:8080/museums)
 - Museum details: [`http://localhost:8080/museums/{id}`](http://localhost:8080/museums/1)
+
+---
+
+## Week 6
+
+### Spring profiles and test data isolation
+
+To keep tests isolated from production/development data, tests run with the `test` profile:
+
+- Test classes use `@ActiveProfiles("test")`.
+- Test profile properties are stored in `src/test/resources/application-test.properties`.
+- In this profile, SQL seeding is disabled via `spring.sql.init.mode=never`, so `src/main/resources/sql/data.sql` does not interfere with test runs.
+- The test profile points to a dedicated PostgreSQL database (`prog5`) on port `5435`, separate from the default app database.
+
+### How to run tests from the command line
+
+All commands below are executed from the project root.
+
+#### 1. Start the test PostgreSQL database
+
+```bash
+docker compose -f docker-compose.test.yml up -d
+```
+
+This starts a dedicated PostgreSQL container for tests with:
+
+- DB: `prog5`
+- User: `springtest`
+- Password: `springtest`
+- Port: `5435`
+
+#### 2. Run the tests
+
+On macOS/Linux:
+
+```bash
+./gradlew test
+```
+
+On Windows:
+
+```bash
+gradlew test
+```
+
+#### 3. Stop the test database
+
+```bash
+docker compose -f docker-compose.test.yml down
+```
