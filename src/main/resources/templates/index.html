@@ -1,75 +1,79 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <th:block
+      th:insert="~{fragments/heading :: heading('Museum Management')}"
+    />
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Museum Management</title>
 
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/common.css}">
-    <link rel="stylesheet" th:href="@{/css/index.css}">
-</head>
+    <link rel="stylesheet" th:href="@{/css/bundle-site.css}">
+  </head>
 
-<body class="d-flex flex-column min-vh-100 home-page">
-<header th:replace="~{fragments/navigation :: navbar}"></header>
+  <body class="d-flex flex-column min-vh-100 home-page">
+    <header th:replace="~{fragments/navigation :: navbar}"></header>
 
-<main class="flex-fill">
-    <section class="hero d-flex align-items-center">
+    <main class="flex-fill">
+      <section class="hero d-flex align-items-center">
         <div class="hero-overlay"></div>
 
         <div class="container hero-content text-white py-5">
-            <div class="row align-items-center g-4">
-                <div class="col-12 col-lg-7">
-                    <div class="hero-text-block fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-7">
+              <div class="hero-text-block fade-up">
+                <h1 class="display-3 fw-bold mb-3 hero-title">
+                  Welcome to Museum Management System
+                </h1>
 
-                        <h1 class="display-3 fw-bold mb-3 hero-title">
-                            Welcome to Museum Management System
-                        </h1>
+                <p class="hero-description mb-4">
+                  Discover museums, explore exhibits, and manage collections in
+                  one elegant platform.
+                </p>
 
-                        <p class="hero-description mb-4">
-                            Discover museums, explore exhibits, and manage collections in one elegant platform.
-                        </p>
-
-                        <div class="d-flex flex-wrap gap-2">
-                            <a class="btn btn-outline-light btn-lg px-4 hero-btn" th:href="@{/museums}">
-                                Explore museums
-                            </a>
-                            <a class="btn btn-outline-light btn-lg px-4 hero-btn" th:href="@{/exhibits}">
-                                Browse exhibits
-                            </a>
-                        </div>
-                    </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <a
+                    class="btn btn-outline-light btn-lg px-4 hero-btn"
+                    th:href="@{/museums}"
+                  >
+                    Explore museums
+                  </a>
+                  <a
+                    class="btn btn-outline-light btn-lg px-4 hero-btn"
+                    th:href="@{/exhibits}"
+                  >
+                    Browse exhibits
+                  </a>
                 </div>
-
-                <div class="col-12 col-lg-5">
-                    <div class="row g-3 fade-up fade-delay">
-                        <div class="col-12 col-md-4 col-lg-12">
-                            <div class="hero-stat">
-                                <div class="hero-stat-value">500+</div>
-                                <div class="hero-stat-label">Museums</div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4 col-lg-12">
-                            <div class="hero-stat">
-                                <div class="hero-stat-value">2K+</div>
-                                <div class="hero-stat-label">Exhibits</div>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4 col-lg-12">
-                            <div class="hero-stat">
-                                <div class="hero-stat-value">50+</div>
-                                <div class="hero-stat-label">Countries</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+              </div>
             </div>
+
+            <div class="col-12 col-lg-5">
+              <div class="row g-3 fade-up fade-delay">
+                <div class="col-12 col-md-4 col-lg-12">
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">500+</div>
+                    <div class="hero-stat-label">Museums</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-12">
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">2K+</div>
+                    <div class="hero-stat-label">Exhibits</div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-12">
+                  <div class="hero-stat">
+                    <div class="hero-stat-value">50+</div>
+                    <div class="hero-stat-label">Countries</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
-</main>
+      </section>
+    </main>
 
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-
-<script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
-</body>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
 </html>

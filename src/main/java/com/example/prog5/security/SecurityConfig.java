@@ -21,13 +21,23 @@ class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(final HttpSecurity security) throws Exception {
         return security
+
+                .cors(cors -> {})
+                // CSRF disabled only for Client project testing
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/museums"))
+
+
                 .authorizeHttpRequests(requests -> {
                     requests.requestMatchers(HttpMethod.GET,
-                                    "/", "/information","/museums/**", "/exhibits/**", "/api/museums/*/exhibits", "/register")
+                                    "/", "/information","/museums/**", "/exhibits/**", "/api/museums/*/exhibits", "/api/museums/search","/register")
                             .permitAll();
 
-                    requests.requestMatchers(HttpMethod.GET,
-                                    "/webjars/**", "/js/**", "/css/**", "/images/**")
+                    // permitAll used temporarily for separate Client project
+                    requests.requestMatchers(
+                                    HttpMethod.POST,
+                                    "/api/museums")
+                            .permitAll();
+                    requests.requestMatchers(HttpMethod.GET, "/js/**", "/css/**", "/images/**")
                             .permitAll();
 
                     requests.requestMatchers("/login", "/register")
@@ -38,7 +48,7 @@ class SecurityConfig {
                 .exceptionHandling(handling -> {
                     handling.authenticationEntryPoint((request, response, authException) -> {
                         if (request.getRequestURI().startsWith("/api")) {
-                            response.setStatus(HttpStatus.FORBIDDEN.value());
+                            response.setStatus(HttpStatus.UNAUTHORIZED.value());
                         } else {
                             response.sendRedirect("/login");
                         }

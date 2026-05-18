@@ -1,118 +1,179 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <th:block th:insert="~{fragments/heading :: heading('Add Museum')}" />
 
-<head>
-    <th:block th:insert="~{fragments/heading :: heading('Add Museum')}"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/add.css}">
-    <link rel="stylesheet" th:href="@{/css/common.css}">
+    <link rel="stylesheet" th:href="@{/css/bundle-add-museum.css}">
+    <script th:src="@{/js/bundle-add-museum.js}" defer></script>
+  </head>
 
-    <script type="module" src="/js/add-museum.js"></script>
-</head>
+  <body class="d-flex flex-column min-vh-100 add-page">
+    <header th:replace="~{fragments/navigation :: navbar}"></header>
 
-<body class="d-flex flex-column min-vh-100 add-page">
-<header th:replace="~{fragments/navigation :: navbar}"></header>
-
-<main class="flex-fill">
-    <div class="container form-page-container">
-
+    <main class="flex-fill">
+      <div class="container form-page-container">
         <div class="form-card mx-auto">
-            <div class="form-card-body">
-
-                <div class="mb-4">
-                    <h1 class="form-title">Add Museum</h1>
-                </div>
-
-                <div id="created-result" class="alert alert-success d-none"></div>
-
-                <form id="add-museum-form"
-                      th:object="${museum}"
-                      class="row g-4">
-
-                    <div class="col-md-6">
-                        <label class="form-label custom-label">Name</label>
-                        <input id="name" type="text" th:field="*{name}" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{name}"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label custom-label">Location</label>
-                        <input id="location" type="text" th:field="*{location}" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{location}"></div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label custom-label">Established Date</label>
-                        <input id="establishedDate" type="date" th:field="*{establishedDate}" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{establishedDate}"></div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label custom-label">Visitor Capacity</label>
-                        <input id="visitorCapacity" type="number" th:field="*{visitorCapacity}" min="1" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{visitorCapacity}"></div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label custom-label">Rating (0–5)</label>
-                        <input id="rating" type="number" th:field="*{rating}" step="0.1" min="0" max="5" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{rating}"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label custom-label">Type</label>
-                        <select id="type" th:field="*{type}" class="form-select custom-control">
-                            <option value="" disabled>Select type</option>
-                            <option th:each="t : ${types}"
-                                    th:value="${t}"
-                                    th:text="${t}">
-                            </option>
-                        </select>
-                        <div class="text-danger small mt-2" th:errors="*{type}"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label custom-label">Image file name (or URL)</label>
-                        <input id="imageFileName" type="text" th:field="*{imageFileName}" class="form-control custom-control">
-                        <div class="text-danger small mt-2" th:errors="*{imageFileName}"></div>
-                    </div>
-
-                    <div class="col-12">
-                        <div class="check-box-wrapper">
-                            <div class="form-check mb-0">
-                                <input id="isPublic" type="checkbox" th:field="*{isPublic}" class="form-check-input">
-                                <label class="form-check-label custom-check-label" for="isPublic">Public</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12">
-                        <label class="form-label custom-label">Exhibits (optional)</label>
-                        <select id="exhibitIds" name="exhibitIds" class="form-select custom-control multi-select" multiple size="7">
-                            <option th:each="e : ${exhibits}"
-                                    th:value="${e.exhibitID}"
-                                    th:text="${e.title}">
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="col-12 pt-2">
-                        <div class="d-flex flex-column flex-sm-row gap-3">
-                            <button class="btn btn-dark action-btn" type="submit">Add Museum</button>
-                            <a th:href="@{/museums}" class="btn btn-outline-secondary action-btn">Cancel</a>
-                        </div>
-                    </div>
-
-                </form>
-
+          <div class="form-card-body">
+            <div class="mb-4">
+              <h1 class="form-title">Add Museum</h1>
             </div>
+
+            <div id="created-result" class="alert alert-success d-none"></div>
+
+            <form id="add-museum-form" th:object="${museum}" class="row g-4">
+              <div class="col-md-6">
+                <label class="form-label custom-label">Name</label>
+                <input
+                  id="name"
+                  type="text"
+                  th:field="*{name}"
+                  class="form-control custom-control"
+                >
+                <div class="text-danger small mt-2" th:errors="*{name}"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label custom-label">Location</label>
+                <input
+                  id="location"
+                  type="text"
+                  th:field="*{location}"
+                  class="form-control custom-control"
+                >
+                <div class="text-danger small mt-2" th:errors="*{location}">
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label custom-label">Established Date</label>
+                <input
+                  id="establishedDate"
+                  type="date"
+                  th:field="*{establishedDate}"
+                  class="form-control custom-control"
+                >
+                <div
+                  class="text-danger small mt-2"
+                  th:errors="*{establishedDate}"
+                >
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label custom-label">Visitor Capacity</label>
+                <input
+                  id="visitorCapacity"
+                  type="number"
+                  th:field="*{visitorCapacity}"
+                  min="1"
+                  class="form-control custom-control"
+                >
+                <div
+                  class="text-danger small mt-2"
+                  th:errors="*{visitorCapacity}"
+                >
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label custom-label">Rating (0–5)</label>
+                <input
+                  id="rating"
+                  type="number"
+                  th:field="*{rating}"
+                  step="0.1"
+                  min="0"
+                  max="5"
+                  class="form-control custom-control"
+                >
+                <div class="text-danger small mt-2" th:errors="*{rating}"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label custom-label">Type</label>
+                <select
+                  id="type"
+                  th:field="*{type}"
+                  class="form-select custom-control"
+                >
+                  <option value="" disabled>Select type</option>
+                  <option th:each="t : ${types}" th:value="${t}" th:text="${t}">
+                  </option>
+                </select>
+                <div class="text-danger small mt-2" th:errors="*{type}"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label custom-label"
+                >Image file name (or URL)</label>
+                <input
+                  id="imageFileName"
+                  type="text"
+                  th:field="*{imageFileName}"
+                  class="form-control custom-control"
+                >
+                <div
+                  class="text-danger small mt-2"
+                  th:errors="*{imageFileName}"
+                >
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="check-box-wrapper">
+                  <div class="form-check mb-0">
+                    <input
+                      id="isPublic"
+                      type="checkbox"
+                      th:field="*{isPublic}"
+                      class="form-check-input"
+                    >
+                    <label
+                      class="form-check-label custom-check-label"
+                      for="isPublic"
+                    >Public</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label custom-label"
+                >Exhibits (optional)</label>
+                <select
+                  id="exhibitIds"
+                  name="exhibitIds"
+                  class="form-select custom-control multi-select"
+                  multiple
+                  size="7"
+                >
+                  <option
+                    th:each="e : ${exhibits}"
+                    th:value="${e.exhibitID}"
+                    th:text="${e.title}"
+                  >
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-12 pt-2">
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                  <button class="btn btn-dark action-btn" type="submit">
+                    Add Museum
+                  </button>
+                  <a
+                    th:href="@{/museums}"
+                    class="btn btn-outline-secondary action-btn"
+                  >Cancel</a>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
+      </div>
+    </main>
 
-    </div>
-</main>
-
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
 </html>

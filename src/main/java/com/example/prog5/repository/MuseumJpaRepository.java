@@ -28,4 +28,6 @@ public interface MuseumJpaRepository extends JpaRepository<Museum, Integer> {
         where m.museumID = :id
     """)
     Optional<Museum> findByIdWithCurators(int id);
+
+    List<Museum> findByNameContainingIgnoreCase(String text);
 }

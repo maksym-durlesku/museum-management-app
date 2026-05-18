@@ -1,121 +1,142 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <th:block th:insert="~{fragments/heading :: heading('All Museums')}"/>
+  <head>
+    <th:block th:insert="~{fragments/heading :: heading('All Museums')}" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" th:href="@{/css/common.css}">
-    <link rel="stylesheet" th:href="@{/css/museums.css}">
+    <link rel="stylesheet" th:href="@{/css/bundle-museums.css}">
+    <script th:src="@{/js/bundle-museums.js}" defer></script>
+  </head>
 
-    <script type="module" src="/js/museums.js"></script>
-</head>
+  <body class="d-flex flex-column min-vh-100">
+    <header th:replace="~{fragments/navigation :: navbar}"></header>
 
-<body class="d-flex flex-column min-vh-100">
-<header th:replace="~{fragments/navigation :: navbar}"></header>
-
-<main class="flex-fill">
-    <div class="container py-4 py-lg-5">
-
+    <main class="flex-fill">
+      <div class="container py-4 py-lg-5">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
-            <div>
-                <h1 class="page-title fw-bold mb-1">All Museums</h1>
-                <div class="muted">
-                    Total: <span class="fw-semibold" th:text="${#lists.size(theMuseums)}">0</span>
-                </div>
+          <div>
+            <h1 class="page-title fw-bold mb-1">All Museums</h1>
+            <div class="muted">
+              Total: <span
+                class="fw-semibold"
+                th:text="${#lists.size(theMuseums)}"
+              >0</span>
             </div>
+          </div>
         </div>
 
         <div class="soft-card p-3 p-lg-4 mb-4">
-            <div class="row g-3">
-                <div class="col-12 col-lg-6">
-                    <form method="get" th:action="@{/museums}">
-                        <label class="form-label fw-semibold">Type</label>
-                        <div class="d-flex gap-2">
-                            <select class="form-select" name="type">
-                                <option value="" th:selected="${selectedType == null}">All</option>
-                                <option th:each="t : ${types}"
-                                        th:value="${t}"
-                                        th:text="${t}"
-                                        th:selected="${selectedType != null and selectedType == t}">
-                                </option>
-                            </select>
-                            <button type="submit" class="btn btn-outline-dark px-4">Apply</button>
-                        </div>
-                    </form>
+          <div class="row g-3">
+            <div class="col-12 col-lg-6">
+              <form method="get" th:action="@{/museums}">
+                <label class="form-label fw-semibold">Type</label>
+                <div class="d-flex gap-2">
+                  <select class="form-select" name="type">
+                    <option value="" th:selected="${selectedType == null}">
+                      All
+                    </option>
+                    <option
+                      th:each="t : ${types}"
+                      th:value="${t}"
+                      th:text="${t}"
+                      th:selected="${selectedType != null and selectedType == t}"
+                    >
+                    </option>
+                  </select>
+                  <button type="submit" class="btn btn-outline-dark px-4">
+                    Apply
+                  </button>
                 </div>
-
-                <div class="col-12 col-lg-6">
-                    <form method="get" th:action="@{/museums/large}">
-                        <label class="form-label fw-semibold">More than X exhibits</label>
-                        <div class="d-flex gap-2">
-                            <input type="number" name="min" min="1"
-                                   class="form-control"
-                                   placeholder="e.g. 10"
-                                   th:value="${min}">
-                            <button type="submit" class="btn btn-outline-dark px-4">Show</button>
-                        </div>
-                    </form>
-                </div>
+              </form>
             </div>
+
+            <div class="col-12 col-lg-6">
+              <form method="get" th:action="@{/museums/large}">
+                <label class="form-label fw-semibold"
+                >More than X exhibits</label>
+                <div class="d-flex gap-2">
+                  <input
+                    type="number"
+                    name="min"
+                    min="1"
+                    class="form-control"
+                    placeholder="e.g. 10"
+                    th:value="${min}"
+                  >
+                  <button type="submit" class="btn btn-outline-dark px-4">
+                    Show
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
 
         <div class="row g-4" th:if="${!#lists.isEmpty(theMuseums)}">
-            <div class="col-12 col-md-6 col-lg-3"
-                 th:each="museum : ${theMuseums}"
-                 th:id="'museum-' + ${museum.id()}">
-
-                <div class="card museum-card h-100">
-
-                    <a th:href="@{'/museums/' + ${museum.id()}}"
-                       class="text-decoration-none d-block h-100">
-
-                        <div class="museum-thumb">
-                            <img th:src="${#strings.startsWith(museum.imageFileName(), 'http')
+          <div
+            class="col-12 col-md-6 col-lg-3"
+            th:each="museum : ${theMuseums}"
+            th:id="'museum-' + ${museum.id()}"
+          >
+            <div class="card museum-card h-100">
+              <a
+                th:href="@{'/museums/' + ${museum.id()}}"
+                class="text-decoration-none d-block h-100"
+              >
+                <div class="museum-thumb">
+                  <img
+                    th:src="${#strings.startsWith(museum.imageFileName(), 'http')
                                     ? museum.imageFileName()
                                     : '/images/museums/' + museum.imageFileName()}"
-                                 class="w-100 h-100"
-                                 th:alt="${museum.name()}">
+                    class="w-100 h-100"
+                    th:alt="${museum.name()}"
+                  >
 
-                            <div class="museum-rating">
-                                <span class="badge text-bg-light">
-                                    ★ <span th:text="${museum.rating()}">0.0</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="card-body">
-                            <h6 class="fw-bold mb-1 text-body" th:text="${museum.name()}">Museum name</h6>
-                            <div class="muted small" th:text="${museum.location()}">Location</div>
-                        </div>
-
-                        <div class="card-footer bg-transparent border-0 pt-0 pb-2 px-3">
-                            <span class="btn btn-sm btn-dark w-100">Open details</span>
-                        </div>
-
-                    </a>
-
-                    <div class="px-3 pb-3" th:if="${museum.canModify()}">
-                        <button type="button"
-                                class="btn btn-sm btn-outline-danger w-100 remove-museum-button"
-                                th:attrappend="data-museum-id=${museum.id()}">
-                            Delete
-                        </button>
-                    </div>
-
+                  <div class="museum-rating">
+                    <span class="badge text-bg-light">
+                      ★ <span th:text="${museum.rating()}">0.0</span>
+                    </span>
+                  </div>
                 </div>
 
+                <div class="card-body">
+                  <h6 class="fw-bold mb-1 text-body" th:text="${museum.name()}">
+                    Museum name
+                  </h6>
+                  <div class="muted small" th:text="${museum.location()}">
+                    Location
+                  </div>
+                </div>
+
+                <div class="card-footer bg-transparent border-0 pt-0 pb-2 px-3">
+                  <span class="btn btn-sm btn-dark w-100">Open details</span>
+                </div>
+              </a>
+
+              <div class="px-3 pb-3" th:if="${museum.canModify()}">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger w-100 remove-museum-button"
+                  th:attrappend="data-museum-id=${museum.id()}"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
+          </div>
         </div>
 
-        <div class="soft-card p-4 text-center" th:if="${#lists.isEmpty(theMuseums)}">
-            <h5 class="fw-bold mb-2">No museums found</h5>
-            <p class="muted mb-0">Try changing the filters.</p>
+        <div
+          class="soft-card p-4 text-center"
+          th:if="${#lists.isEmpty(theMuseums)}"
+        >
+          <h5 class="fw-bold mb-2">No museums found</h5>
+          <p class="muted mb-0">Try changing the filters.</p>
         </div>
+      </div>
+    </main>
 
-    </div>
-</main>
-
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
 </html>

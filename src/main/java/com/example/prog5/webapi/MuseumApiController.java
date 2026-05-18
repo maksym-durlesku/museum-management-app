@@ -16,6 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/museums")
+@CrossOrigin(origins = "http://localhost:9000")
 public class MuseumApiController {
 
     private final MuseumQueryService museumQueryService;
@@ -46,15 +47,32 @@ public class MuseumApiController {
         return ResponseEntity.noContent().build();
     }
 
+//    @PostMapping
+//    public ResponseEntity<MuseumDto> add(@AuthenticationPrincipal final CustomUser currentUser,
+//                                         @RequestBody @Valid AddMuseumDto addMuseumDto) {
+//        Museum museum = museumMapper.map(addMuseumDto);
+//        Museum saved = museumCommandService.createMuseum(
+//                currentUser.getUserId(),
+//                museum,
+//                addMuseumDto.exhibitIds()
+//        );
+//        return ResponseEntity.status(HttpStatus.CREATED)
+//                .body(museumMapper.map(saved));
+//    }
+
+    //Opportunity to add Museum for normal users(week 10)
     @PostMapping
-    public ResponseEntity<MuseumDto> add(@AuthenticationPrincipal final CustomUser currentUser,
-                                         @RequestBody @Valid AddMuseumDto addMuseumDto) {
+    public ResponseEntity<MuseumDto> add(
+            @RequestBody @Valid AddMuseumDto addMuseumDto
+    ) {
         Museum museum = museumMapper.map(addMuseumDto);
+
         Museum saved = museumCommandService.createMuseum(
-                currentUser.getUserId(),
+                1,
                 museum,
                 addMuseumDto.exhibitIds()
         );
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(museumMapper.map(saved));
     }
@@ -69,5 +87,17 @@ public class MuseumApiController {
         museumMapper.update(existing, dto);
         Museum saved = museumCommandService.update(id, existing);
         return ResponseEntity.ok(museumMapper.map(saved));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<MuseumDto>> searchMuseums(
+            @RequestParam String text
+    ) {
+        return ResponseEntity.ok(
+                museumQueryService.searchMuseums(text)
+                        .stream()
+                        .map(museumMapper::map)
+                        .toList()
+        );
     }
 }

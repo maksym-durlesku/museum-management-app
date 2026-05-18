@@ -14,4 +14,6 @@ public interface MuseumQueryService {
     Museum getMuseumById(int id);
 
     List<Exhibit> getExhibitsForMuseum(int museumId);
+
+    List<Museum> searchMuseums(String text);
 }

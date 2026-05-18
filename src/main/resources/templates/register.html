@@ -1,68 +1,81 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <th:block th:insert="~{fragments/heading :: heading('Register')}" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Register</title>
+  </head>
+  <body class="d-flex flex-column min-vh-100 auth-page">
+    <header th:replace="~{fragments/navigation :: navbar}"></header>
 
-    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/css/common.css}">
-    <link rel="stylesheet" th:href="@{/css/register.css}">
-</head>
-<body class="d-flex flex-column min-vh-100 auth-page">
-<header th:replace="~{fragments/navigation :: navbar}"></header>
-
-<main class="flex-fill auth-main">
-    <div class="container">
+    <main class="flex-fill auth-main">
+      <div class="container">
         <div class="auth-card">
-            <h1 class="auth-title">Register</h1>
+          <h1 class="auth-title">Register</h1>
 
-            <form th:action="@{/register}" th:object="${registerUser}" method="post" class="mt-4">
-                <div class="mb-3">
-                    <label for="name" class="form-label">Name</label>
-                    <input id="name"
-                           th:field="*{name}"
-                           class="form-control auth-input"
-                           type="text"
-                           placeholder="Enter your name"
-                           required>
-                    <div class="text-danger small mt-1" th:errors="*{name}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input id="email"
-                           th:field="*{email}"
-                           class="form-control auth-input"
-                           type="email"
-                           placeholder="Enter your email"
-                           required>
-                    <div class="text-danger small mt-1" th:errors="*{email}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input id="password"
-                           th:field="*{password}"
-                           class="form-control auth-input"
-                           type="password"
-                           placeholder="Create a password"
-                           required>
-                    <div class="text-danger small mt-1" th:errors="*{password}"></div>
-                </div>
-
-                <button type="submit" class="btn btn-outline-dark w-100 auth-btn fw-semibold">Register</button>
-                <a th:href="@{/login}" class="btn btn-outline-secondary w-100 mt-2">Back to login</a>
-            </form>
-
-            <div class="auth-links mt-3">
-                <span>Already have an account?</span>
-                <a th:href="@{/login}">Log in</a>
+          <form
+            th:action="@{/register}"
+            th:object="${registerUser}"
+            method="post"
+            class="mt-4"
+          >
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input
+                id="name"
+                th:field="*{name}"
+                class="form-control auth-input"
+                type="text"
+                placeholder="Enter your name"
+                required
+              >
+              <div class="text-danger small mt-1" th:errors="*{name}"></div>
             </div>
-        </div>
-    </div>
-</main>
 
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                id="email"
+                th:field="*{email}"
+                class="form-control auth-input"
+                type="email"
+                placeholder="Enter your email"
+                required
+              >
+              <div class="text-danger small mt-1" th:errors="*{email}"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input
+                id="password"
+                th:field="*{password}"
+                class="form-control auth-input"
+                type="password"
+                placeholder="Create a password"
+                required
+              >
+              <div class="text-danger small mt-1" th:errors="*{password}"></div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-outline-dark w-100 auth-btn fw-semibold"
+            >
+              Register
+            </button>
+            <a th:href="@{/login}" class="btn btn-outline-secondary w-100 mt-2"
+            >Back to login</a>
+          </form>
+
+          <div class="auth-links mt-3">
+            <span>Already have an account?</span>
+            <a th:href="@{/login}">Log in</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
 </html>

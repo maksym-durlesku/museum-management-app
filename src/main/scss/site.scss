@@ -1,0 +1,18 @@
+@import "common";
+
+$primary: #111827;
+$secondary: #6b7280;
+
+$border-radius: 1rem;
+$btn-border-radius: 1rem;
+$card-border-radius: 1.25rem;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+@import "index";
+@import "information";
+@import "exhibits";
+@import "exhibit-details";
+@import "login";
+@import "register";

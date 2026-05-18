@@ -2,24 +2,24 @@
 
 ### Student information
 
-- **Name**: Maksym Durlesku  
-- **KdG email**: maksym.durlesku@student.kdg.be  
-- **Student ID**: 0172822-65  
-- **Academic year**: 2025-2026  
-- **Group**: ACS201  
+- **Name**: Maksym Durlesku
+- **KdG email**: maksym.durlesku@student.kdg.be
+- **Student ID**: 0172822-65
+- **Academic year**: 2025-2026
+- **Group**: ACS201
 
 ### Domain entities
 
-- **Museum**: represents a museum (name, location, established date, visitor capacity, rating, image, public flag, type).  
-- **Exhibit**: represents an exhibit (title, description, creation date, number of items, estimated value, image, on-display flag, category).  
-- **ExhibitMuseum**: join entity that models the many-to-many association between `Exhibit` and `Museum`.  
-- **Curator**: represents a curator working in a museum (name, specialization, hire date, years of experience, salary, profile image, certification flag, associated museum).  
+- **Museum**: represents a museum (name, location, established date, visitor capacity, rating, image, public flag, type).
+- **Exhibit**: represents an exhibit (title, description, creation date, number of items, estimated value, image, on-display flag, category).
+- **ExhibitMuseum**: join entity that models the many-to-many association between `Exhibit` and `Museum`.
+- **Curator**: represents a curator working in a museum (name, specialization, hire date, years of experience, salary, profile image, certification flag, associated museum).
 
 ### Prerequisites
 
-- **Java** 21 (or a compatible JDK installed and on your `PATH`)  
-- **Gradle wrapper** (already included in the project)  
-- **Docker** and **Docker Compose** to run the PostgreSQL database  
+- **Java** 21 (or a compatible JDK installed and on your `PATH`)
+- **Gradle wrapper** (already included in the project)
+- **Docker** and **Docker Compose** to run the PostgreSQL database
 
 ### Build and run instructions (CLI only)
 
@@ -61,16 +61,16 @@ On Windows:
 gradlew bootRun
 ```
 
-By default, the application starts on port `8080`.  
+By default, the application starts on port `8080`.\
 Once started, you can open it in a browser at:
 
-- `http://localhost:8080/` – home page  
-- `http://localhost:8080/museums` – museums overview  
-- `http://localhost:8080/exhibits` – exhibits overview  
+- `http://localhost:8080/` – home page
+- `http://localhost:8080/museums` – museums overview
+- `http://localhost:8080/exhibits` – exhibits overview
 
 #### 4. Stopping the application and database
 
-- Stop the Spring Boot application with `Ctrl + C` in the terminal where `bootRun` is running.  
+- Stop the Spring Boot application with `Ctrl + C` in the terminal where `bootRun` is running.
 - Stop and remove the PostgreSQL container:
 
 ```bash
@@ -342,20 +342,20 @@ Content-Type: application/json
 
 The following users are created automatically via `data.sql`:
 
-- **User 1** – login: `max@gmail.com`, password: `12345`  
-- **User 2** – login: `anna@gmail.com`, password: `123321`  
-- **User 3** – login: `john@gmail.com`, password: `1234554321`  
+- **User 1** – login: `max@gmail.com`, password: `12345`
+- **User 2** – login: `anna@gmail.com`, password: `123321`
+- **User 3** – login: `john@gmail.com`, password: `1234554321`
 
 All of them can be used to log in through the custom login page at `/login`.
 
 ### Example pages
 
-- **Public page (no authentication required)**:  
-  - Home page – [`http://localhost:8080/`](http://localhost:8080/)  
+- **Public page (no authentication required)**:
+  - Home page – [`http://localhost:8080/`](http://localhost:8080/)
   - Museums overview – [`http://localhost:8080/museums`](http://localhost:8080/museums)
 
-- **Page that requires authentication**:  
-  - Add museum form – [`http://localhost:8080/museums/add`](http://localhost:8080/museums/add)  
+- **Page that requires authentication**:
+  - Add museum form – [`http://localhost:8080/museums/add`](http://localhost:8080/museums/add)
   - Add exhibit form – [`http://localhost:8080/exhibits/add`](http://localhost:8080/exhibits/add)
 
 ---
@@ -366,17 +366,17 @@ All of them can be used to log in through the custom login page at `/login`.
 
 The following users are inserted in the seeding step (`data.sql`):
 
-- **Maksym Durlesku**  
-  - Login: `max@gmail.com`  
-  - Password: `12345`  
+- **Maksym Durlesku**
+  - Login: `max@gmail.com`
+  - Password: `12345`
   - Role: `ADMIN`
-- **Anna Smith**  
-  - Login: `anna@gmail.com`  
-  - Password: `123321`  
+- **Anna Smith**
+  - Login: `anna@gmail.com`
+  - Password: `123321`
   - Role: `USER`
-- **John Brown**  
-  - Login: `john@gmail.com`  
-  - Password: `1234554321`  
+- **John Brown**
+  - Login: `john@gmail.com`
+  - Password: `1234554321`
   - Role: `USER`
 
 ### Roles and access overview
@@ -411,7 +411,7 @@ When not authenticated, only Login and Register links are shown:
 
 ### User relation to other entities and update rules
 
-The persisted user entity is `ApplicationUser`.  
+The persisted user entity is `ApplicationUser`.\
 The selected complex-authorization entity is `Museum`:
 
 - `ApplicationUser` (one) - `Museum` (many) via the museum `owner` relation.
@@ -476,3 +476,85 @@ gradlew test
 ```bash
 docker compose -f docker-compose.test.yml down
 ```
+
+---
+
+## Week 11
+
+### Build instructions (npm subproject)
+
+The project includes an embedded frontend built with **npm** and **webpack**. You do not need to install Node.js manually for a normal build: the Gradle Node plugin downloads Node and npm when you run Gradle.
+
+- **Sources:** `src/main/js/` (JavaScript), `src/main/scss/` (SCSS)
+- **Output:** `src/main/resources/static/js/` and `src/main/resources/static/css/` (gitignored; generated on build)
+- **Gradle:** `processResources` depends on `npm run build`, so `./gradlew clean build` and `./gradlew bootRun` compile the frontend automatically.
+
+Optional — frontend-only commands from the project root:
+
+```bash
+npm install
+npm run build
+npm run lint
+npm run format
+```
+
+### Bootstrap icon
+
+| | |
+|---|---|
+| **Icon** | `bi-check2-circle` (Bootstrap Icons) |
+| **URL** | [http://localhost:8080/museums/1](http://localhost:8080/museums/1) — on the **Save changes** button in the museum edit section (replace `1` with any existing museum id) |
+| **Source file** | `src/main/resources/templates/museum-details.html` |
+
+Icons are loaded via `bootstrap-icons` in `src/main/scss/site.scss`.
+
+### Custom client-side form validation
+
+| | |
+|---|---|
+| **Form** | Add Museum (`#add-museum-form`) |
+| **URL** | [http://localhost:8080/museums/add](http://localhost:8080/museums/add) (requires login, e.g. `max@gmail.com` / `12345`) |
+| **Source files** | `src/main/js/add-museum.js`, `src/main/resources/templates/add-museum.html` |
+
+Uses the [`validator`](https://www.npmjs.com/package/validator) npm package. Submit with empty or invalid fields to see client-side alerts before the request is sent.
+
+### JavaScript dependencies
+
+Declared in `package.json`.
+
+#### `axios` (HTTP client)
+
+| | |
+|---|---|
+| **Source files** | `src/main/js/add-museum.js`, `src/main/js/museum.js`, `src/main/js/museums.js` |
+| **URL & user action** | [http://localhost:8080/museums/add](http://localhost:8080/museums/add) — log in, fill the form, submit → creates a museum via `POST /api/museums`. |
+| | [http://localhost:8080/museums/1](http://localhost:8080/museums/1) — click **Load exhibits** → `GET /api/museums/{id}/exhibits`; as owner/admin, edit and click **Save changes** → `PATCH /api/museums/{id}`. |
+| | [http://localhost:8080/museums](http://localhost:8080/museums) — log in as owner or `ADMIN`, click **Remove** on a deletable museum → `DELETE /api/museums/{id}`. |
+
+#### `dayjs` (date formatting)
+
+| | |
+|---|---|
+| **Source file** | `src/main/js/museum.js` |
+| **URL & user action** | [http://localhost:8080/museums/1](http://localhost:8080/museums/1) — click **Load exhibits**; creation dates are formatted (e.g. `17 May 2024`). |
+
+#### `validator` (client-side validation)
+
+| | |
+|---|---|
+| **Source file** | `src/main/js/add-museum.js` |
+| **URL & user action** | [http://localhost:8080/museums/add](http://localhost:8080/museums/add) — submit with invalid or empty fields to trigger validation alerts. |
+
+#### Other frontend packages
+
+| Package | Role | Source |
+|---------|------|--------|
+| `bootstrap` | UI (JS + Sass) | `src/main/js/site.js`, `src/main/scss/site.scss` |
+| `bootstrap-icons` | Icon font | `src/main/scss/site.scss`, `museum-details.html` |
+
+#### Shared ES module
+
+| | |
+|---|---|
+| **Module** | `src/main/js/lib/csrf.js` |
+| **Used by** | `add-museum.js`, `museum.js`, `museums.js` |

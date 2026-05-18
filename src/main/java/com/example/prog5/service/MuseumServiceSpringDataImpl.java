@@ -145,4 +145,9 @@ public class MuseumServiceSpringDataImpl
 
         return museum.getOwner() != null && museum.getOwner().getId().equals(userId);
     }
+
+    @Override
+    public List<Museum> searchMuseums(String text) {
+        return museumJpaRepository.findByNameContainingIgnoreCase(text);
+    }
 }

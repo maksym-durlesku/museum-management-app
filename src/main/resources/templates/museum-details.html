@@ -1,227 +1,278 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <th:block th:insert="~{fragments/heading :: heading(${museum.name()})}"/>
+  <head>
+    <th:block th:insert="~{fragments/heading :: heading(${museum.name()})}" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" th:href="@{/css/common.css}">
-    <link rel="stylesheet" th:href="@{/css/museum-details.css}">
+    <link rel="stylesheet" th:href="@{/css/bundle-museum.css}">
+    <script th:src="@{/js/bundle-museum.js}" defer></script>
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <header th:replace="~{fragments/navigation :: navbar}"></header>
 
-    <script type="module" src="/js/museum.js"></script>
-</head>
-
-<body class="d-flex flex-column min-vh-100">
-<header th:replace="~{fragments/navigation :: navbar}"></header>
-
-<main class="flex-fill">
-    <div class="container py-4 py-lg-5">
-
+    <main class="flex-fill">
+      <div class="container py-4 py-lg-5">
         <div class="d-flex align-items-center justify-content-between mb-4">
-            <div>
-                <h1 class="page-title fw-bold mb-1" th:text="${museum.name()}">Museum Name</h1>
-                <div class="muted">
-                    <span id="museum-type-top" th:text="${museum.type()}">TYPE</span>
-                    <span class="mx-2">•</span>
-                    <span id="museum-location-top" th:text="${museum.location()}">Location</span>
-                </div>
+          <div>
+            <h1 class="page-title fw-bold mb-1" th:text="${museum.name()}">
+              Museum Name
+            </h1>
+            <div class="muted">
+              <span id="museum-type-top" th:text="${museum.type()}">TYPE</span>
+              <span class="mx-2">•</span>
+              <span id="museum-location-top" th:text="${museum.location()}"
+              >Location</span>
             </div>
-            <a th:href="@{/museums}" class="btn btn-outline-secondary">← Back</a>
+          </div>
+          <a th:href="@{/museums}" class="btn btn-outline-secondary">← Back</a>
         </div>
 
         <div class="row g-4 align-items-start">
-            <div class="col-12 col-lg-6">
-                <div class="soft-card p-0 overflow-hidden">
-                    <div class="details-image">
-                        <img id="museum-image"
-                             th:src="${#strings.startsWith(museum.imageFileName(),'http')
+          <div class="col-12 col-lg-6">
+            <div class="soft-card p-0 overflow-hidden">
+              <div class="details-image">
+                <img
+                  id="museum-image"
+                  th:src="${#strings.startsWith(museum.imageFileName(),'http')
                                 ? museum.imageFileName()
                                 : '/images/museums/' + museum.imageFileName()}"
-                             class="w-100 h-100"
-                             th:alt="${museum.name()}">
-                    </div>
-                </div>
+                  class="w-100 h-100"
+                  th:alt="${museum.name()}"
+                >
+              </div>
             </div>
+          </div>
 
-            <div class="col-12 col-lg-6">
-                <div class="soft-card p-3 p-lg-4">
-                    <div class="d-flex align-items-start justify-content-between gap-3">
-                        <div>
-                            <h5 class="fw-bold mb-1">Overview</h5>
-                            <div class="muted">Key details about the museum</div>
-                        </div>
-
-                        <span id="museum-public-badge" class="badge"
-                              th:classappend="${museum.isPublic()} ? ' text-bg-success' : ' text-bg-secondary'"
-                              th:text="${museum.isPublic()} ? 'Public' : 'Private'">Public</span>
-                    </div>
-
-                    <div class="row g-3 mt-2">
-                        <div class="col-6">
-                            <div class="stat">
-                                <div class="stat-label">Established</div>
-                                <div class="stat-value" th:text="${museum.establishedDate()}">—</div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat">
-                                <div class="stat-label">Capacity</div>
-                                <div class="stat-value" id="museum-capacity" th:text="${museum.visitorCapacity()}">0</div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat">
-                                <div class="stat-label">Rating</div>
-                                <div class="stat-value">
-                                    ★ <span id="museum-rating-value" th:text="${museum.rating()}">0.0</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat">
-                                <div class="stat-label">Type</div>
-                                <div class="stat-value" id="museum-type-overview" th:text="${museum.type()}">TYPE</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <hr class="my-4">
+          <div class="col-12 col-lg-6">
+            <div class="soft-card p-3 p-lg-4">
+              <div class="d-flex align-items-start justify-content-between gap-3">
+                <div>
+                  <h5 class="fw-bold mb-1">Overview</h5>
+                  <div class="muted">Key details about the museum</div>
                 </div>
+
+                <span
+                  id="museum-public-badge"
+                  class="badge"
+                  th:classappend="${museum.isPublic()} ? ' text-bg-success' : ' text-bg-secondary'"
+                  th:text="${museum.isPublic()} ? 'Public' : 'Private'"
+                >Public</span>
+              </div>
+
+              <div class="row g-3 mt-2">
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="stat-label">Established</div>
+                    <div
+                      class="stat-value"
+                      th:text="${museum.establishedDate()}"
+                    >
+                      —
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="stat-label">Capacity</div>
+                    <div
+                      class="stat-value"
+                      id="museum-capacity"
+                      th:text="${museum.visitorCapacity()}"
+                    >
+                      0
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="stat-label">Rating</div>
+                    <div class="stat-value">
+                      ★ <span
+                        id="museum-rating-value"
+                        th:text="${museum.rating()}"
+                      >0.0</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat">
+                    <div class="stat-label">Type</div>
+                    <div
+                      class="stat-value"
+                      id="museum-type-overview"
+                      th:text="${museum.type()}"
+                    >
+                      TYPE
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4">
             </div>
+          </div>
         </div>
 
         <div class="soft-card p-3 p-lg-4 mt-4">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="fw-bold mb-0">Exhibits</h5>
-                <span class="badge text-bg-light">
-                    <span th:text="${#lists.size(exhibits)}">0</span> total
-                </span>
-            </div>
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0">Exhibits</h5>
+            <span class="badge text-bg-light">
+              <span th:text="${#lists.size(exhibits)}">0</span> total
+            </span>
+          </div>
 
-            <button type="button"
-                    th:attrappend="data-museum-id=${museum.id()}"
-                    class="btn btn-sm btn-outline-primary fw-semibold"
-                    id="load-exhibits">
-                Load exhibits
-            </button>
+          <button
+            type="button"
+            th:attrappend="data-museum-id=${museum.id()}"
+            class="btn btn-sm btn-outline-primary fw-semibold"
+            id="load-exhibits"
+          >
+            Load exhibits
+          </button>
 
-            <ul id="museum-exhibits" class="my-2"></ul>
+          <ul id="museum-exhibits" class="my-2"></ul>
         </div>
 
         <div class="soft-card p-3 p-lg-4 mt-4">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-                <h5 class="fw-bold mb-0">Curators</h5>
-                <span class="badge text-bg-light">
-                    <span th:text="${#lists.size(curators)}">0</span> total
-                </span>
-            </div>
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="fw-bold mb-0">Curators</h5>
+            <span class="badge text-bg-light">
+              <span th:text="${#lists.size(curators)}">0</span> total
+            </span>
+          </div>
 
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                    <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Specialization</th>
-                        <th>Experience</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr th:each="c : ${curators}">
-                        <td class="fw-semibold" th:text="${c.fullName}">Full Name</td>
-                        <td class="muted" th:text="${c.specialization}">Specialization</td>
-                        <td class="muted" th:text="${c.yearsExperience} + ' years'">0 years</td>
-                    </tr>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Specialization</th>
+                  <th>Experience</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="c : ${curators}">
+                  <td class="fw-semibold" th:text="${c.fullName}">Full Name</td>
+                  <td class="muted" th:text="${c.specialization}">
+                    Specialization
+                  </td>
+                  <td class="muted" th:text="${c.yearsExperience} + ' years'">
+                    0 years
+                  </td>
+                </tr>
 
-                    <tr th:if="${#lists.isEmpty(curators)}">
-                        <td colspan="3" class="text-center muted py-4">No curators assigned to this museum.</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+                <tr th:if="${#lists.isEmpty(curators)}">
+                  <td colspan="3" class="text-center muted py-4">
+                    No curators assigned to this museum.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div th:if="${museum.canModify()}">
-            <hr class="my-4">
+          <hr class="my-4">
 
-            <h4>Edit museum</h4>
+          <h4>Edit museum</h4>
 
-            <div class="row g-3 align-items-end">
-
-                <div class="col-12 col-md-6">
-                    <label class="form-label">Name</label>
-                    <input id="edit-name" class="form-control" th:value="${museum.name()}">
-                </div>
-
-                <div class="col-12 col-md-6">
-                    <label class="form-label">Location</label>
-                    <input id="edit-location" class="form-control" th:value="${museum.location()}">
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <label class="form-label">Visitor capacity</label>
-                    <input id="edit-capacity"
-                           type="number"
-                           class="form-control"
-                           min="1"
-                           th:value="${museum.visitorCapacity()}">
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <label class="form-label">Rating</label>
-                    <input id="edit-rating"
-                           type="number"
-                           step="0.1"
-                           min="0"
-                           max="5"
-                           class="form-control"
-                           th:value="${museum.rating()}">
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <label class="form-label">Type</label>
-                    <select id="edit-type" class="form-select">
-                        <option th:each="t : ${types}"
-                                th:value="${t}"
-                                th:text="${t}"
-                                th:selected="${t == museum.type()}">
-                        </option>
-                    </select>
-                </div>
-
-                <div class="col-12 col-md-8">
-                    <label class="form-label">Image file name</label>
-                    <input id="edit-image" class="form-control" th:value="${museum.imageFileName()}">
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <div class="form-check">
-                        <input id="edit-public"
-                               class="form-check-input"
-                               type="checkbox"
-                               th:checked="${museum.isPublic()}">
-                        <label class="form-check-label" for="edit-public">Public</label>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-4">
-                    <button id="save-museum"
-                            class="btn btn-outline-success w-100 fw-semibold"
-                            th:attr="data-museum-id=${museum.id()}">
-                        Save changes
-                    </button>
-                </div>
-
-                <div class="col-12 col-md-8">
-                    <small id="save-status" class="text-muted"></small>
-                </div>
-
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-6">
+              <label class="form-label">Name</label>
+              <input
+                id="edit-name"
+                class="form-control"
+                th:value="${museum.name()}"
+              >
             </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Location</label>
+              <input
+                id="edit-location"
+                class="form-control"
+                th:value="${museum.location()}"
+              >
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Visitor capacity</label>
+              <input
+                id="edit-capacity"
+                type="number"
+                class="form-control"
+                min="1"
+                th:value="${museum.visitorCapacity()}"
+              >
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Rating</label>
+              <input
+                id="edit-rating"
+                type="number"
+                step="0.1"
+                min="0"
+                max="5"
+                class="form-control"
+                th:value="${museum.rating()}"
+              >
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Type</label>
+              <select id="edit-type" class="form-select">
+                <option
+                  th:each="t : ${types}"
+                  th:value="${t}"
+                  th:text="${t}"
+                  th:selected="${t == museum.type()}"
+                >
+                </option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-8">
+              <label class="form-label">Image file name</label>
+              <input
+                id="edit-image"
+                class="form-control"
+                th:value="${museum.imageFileName()}"
+              >
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="form-check">
+                <input
+                  id="edit-public"
+                  class="form-check-input"
+                  type="checkbox"
+                  th:checked="${museum.isPublic()}"
+                >
+                <label class="form-check-label" for="edit-public">Public</label>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <button
+                id="save-museum"
+                class="btn btn-outline-success w-100 fw-semibold"
+                th:attr="data-museum-id=${museum.id()}"
+              >
+                <i class="bi bi-check2-circle"></i>
+                Save changes
+              </button>
+            </div>
+
+            <div class="col-12 col-md-8">
+              <small id="save-status" class="text-muted"></small>
+            </div>
+          </div>
         </div>
+      </div>
+    </main>
 
-    </div>
-</main>
-
-<footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+  </body>
 </html>
