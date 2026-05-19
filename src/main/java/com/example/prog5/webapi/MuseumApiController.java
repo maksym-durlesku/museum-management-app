@@ -47,35 +47,35 @@ public class MuseumApiController {
         return ResponseEntity.noContent().build();
     }
 
-//    @PostMapping
-//    public ResponseEntity<MuseumDto> add(@AuthenticationPrincipal final CustomUser currentUser,
-//                                         @RequestBody @Valid AddMuseumDto addMuseumDto) {
-//        Museum museum = museumMapper.map(addMuseumDto);
-//        Museum saved = museumCommandService.createMuseum(
-//                currentUser.getUserId(),
-//                museum,
-//                addMuseumDto.exhibitIds()
-//        );
-//        return ResponseEntity.status(HttpStatus.CREATED)
-//                .body(museumMapper.map(saved));
-//    }
-
-    //Opportunity to add Museum for normal users(week 10)
     @PostMapping
-    public ResponseEntity<MuseumDto> add(
-            @RequestBody @Valid AddMuseumDto addMuseumDto
-    ) {
+    public ResponseEntity<MuseumDto> add(@AuthenticationPrincipal final CustomUser currentUser,
+                                         @RequestBody @Valid AddMuseumDto addMuseumDto) {
         Museum museum = museumMapper.map(addMuseumDto);
-
         Museum saved = museumCommandService.createMuseum(
-                1,
+                currentUser.getUserId(),
                 museum,
                 addMuseumDto.exhibitIds()
         );
-
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(museumMapper.map(saved));
     }
+
+//    //Opportunity to add Museum for normal users(week 10)
+//    @PostMapping
+//    public ResponseEntity<MuseumDto> add(
+//            @RequestBody @Valid AddMuseumDto addMuseumDto
+//    ) {
+//        Museum museum = museumMapper.map(addMuseumDto);
+//
+//        Museum saved = museumCommandService.createMuseum(
+//                1,
+//                museum,
+//                addMuseumDto.exhibitIds()
+//        );
+//
+//        return ResponseEntity.status(HttpStatus.CREATED)
+//                .body(museumMapper.map(saved));
+//    }
 
     @PatchMapping("/{id}")
     public ResponseEntity<MuseumDto> update(@PathVariable int id,

@@ -44,6 +44,8 @@ dependencies {
 	testAnnotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	runtimeOnly 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
 }
 
 dependencyManagement {
@@ -56,4 +58,4 @@ tasks.named('test') {
 	useJUnitPlatform()
 }
 
-processResources.dependsOn npm_run_build
+//processResources.dependsOn npm_run_build

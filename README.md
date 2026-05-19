@@ -479,6 +479,76 @@ docker compose -f docker-compose.test.yml down
 
 ---
 
+## Week 8
+
+### Running all tests (single command)
+
+All integration and authorization tests run with the Spring profile **`test`**. Test classes use `@ActiveProfiles("test")`, so the profile is applied automatically when Gradle runs the test task—you do not need a separate profile flag for a normal run.
+
+Use the same steps as in [Week 6](#week-6) (start the test database, then run tests from the project root):
+
+#### 1. Start the test PostgreSQL database
+
+```bash
+docker compose -f docker-compose.test.yml up -d
+```
+
+#### 2. Run all tests
+
+On macOS/Linux:
+
+```bash
+./gradlew test
+```
+
+On Windows:
+
+```bash
+gradlew test
+```
+
+To force the `test` profile explicitly from the command line (optional; equivalent when `@ActiveProfiles("test")` is present on test classes):
+
+On macOS/Linux:
+
+```bash
+./gradlew test -Dspring.profiles.active=test
+```
+
+On Windows:
+
+```bash
+gradlew test -Dspring.profiles.active=test
+```
+
+#### 3. Stop the test database
+
+```bash
+docker compose -f docker-compose.test.yml down
+```
+
+### Code coverage (IntelliJ)
+
+
+![Week 8 code coverage in IntelliJ](src/main/resources/static/images/tests/tests_week_8.png)
+
+### Test classes by category
+
+| Category | Class | Package | What is tested |
+|----------|-------|---------|----------------|
+| **MVC integration tests** | `MuseumControllerTest` | `com.example.prog5.controller` | `GET /museums`, `GET /museums/{id}` (model + path), `POST /museums/add` (authenticated vs anonymous) |
+| **API integration tests** | `MuseumApiControllerTest` | `com.example.prog5.webapi` | `GET /api/museums/search`, `POST /api/museums`, `DELETE` / `PATCH /api/museums/{id}` (JSON, status codes, parameters) |
+| **Role verification tests** | `MuseumServiceTest` | `com.example.prog5.service` | `deleteMuseum` and `update` via `@PreAuthorize`: owner, other user, `ADMIN`, anonymous |
+| **Role verification tests** | `MuseumApiControllerTest` | `com.example.prog5.webapi` | Same authorization rules through REST: owner, other user (`403`), `ADMIN`, unauthenticated (`401`) |
+
+Supporting test infrastructure (not counted as the three categories above):
+
+- `TestHelper` — test data setup and cleanup (`@BeforeEach` / `@AfterEach`)
+- `application-test.properties` — test database and `spring.sql.init.mode=never`
+- Other tests: `ExhibitServiceTest`, `ExhibitRepositoryTest`, `Prog5ApplicationTests`
+
+---
+
 ## Week 11
 
 ### Build instructions (npm subproject)

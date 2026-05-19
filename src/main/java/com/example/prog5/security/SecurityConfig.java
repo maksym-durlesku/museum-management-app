@@ -36,7 +36,7 @@ class SecurityConfig {
                     requests.requestMatchers(
                                     HttpMethod.POST,
                                     "/api/museums")
-                            .permitAll();
+                            .authenticated();
                     requests.requestMatchers(HttpMethod.GET, "/js/**", "/css/**", "/images/**")
                             .permitAll();
 
