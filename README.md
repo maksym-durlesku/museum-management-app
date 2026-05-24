@@ -77,6 +77,48 @@ Once started, you can open it in a browser at:
 docker compose down
 ```
 
+#### 5. Run all tests (single command)
+
+Integration, authorization, and unit tests all run together via Gradle. Test classes use `@ActiveProfiles("test")`, so the **`test`** Spring profile is applied automatically—you normally do **not** need to pass a profile flag.
+
+**Prerequisite:** start the dedicated test PostgreSQL instance (see [Week 6](#week-6), [Week 8](#week-8), or [Week 9](#week-9) for details):
+
+```bash
+docker compose -f docker-compose.test.yml up -d
+```
+
+On macOS/Linux:
+
+```bash
+./gradlew test
+```
+
+On Windows:
+
+```bash
+gradlew test
+```
+
+To enable the `test` profile explicitly from the command line (optional; equivalent when test classes use `@ActiveProfiles("test")`):
+
+On macOS/Linux:
+
+```bash
+./gradlew test -Dspring.profiles.active=test
+```
+
+On Windows:
+
+```bash
+gradlew test -Dspring.profiles.active=test
+```
+
+Stop the test database when finished:
+
+```bash
+docker compose -f docker-compose.test.yml down
+```
+
 ---
 
 ## Week 2
@@ -548,6 +590,43 @@ Supporting test infrastructure (not counted as the three categories above):
 - Other tests: `ExhibitServiceTest`, `ExhibitRepositoryTest`, `Prog5ApplicationTests`
 
 ---
+
+## Week 9
+
+### Unit testing (mocking)
+
+Unit tests isolate the class under test by mocking its dependencies. They complement the integration tests from [Week 8](#week-8) (MockMvc, real database, security).
+
+| What | Class | Package | Notes |
+|------|-------|---------|-------|
+| **Web API unit tests** | `MuseumApiControllerUnitTest` | `com.example.prog5.webapi` | `POST add` (`/api/museums`): success, exhibit IDs, service failure. Dependencies mocked with `@MockitoBean` (`MuseumQueryService`, `MuseumCommandService`, `MuseumMapper`). |
+| **Service unit tests** | `MuseumServiceUnitTest` | `com.example.prog5.service` | `getMuseumById`, `deleteMuseum`, `createMuseum`, `update`: happy path and error cases. JPA repositories mocked with `mock()` in `@BeforeEach` (same style as the course `IssueServiceUnitTest` example). |
+
+### Running all tests
+
+All tests (unit + integration) are executed with **one command** from the project root. Full CLI steps—including the test database and optional explicit profile—are documented in [Build and run instructions → Run all tests](#5-run-all-tests-single-command).
+
+Quick reference:
+
+1. `docker compose -f docker-compose.test.yml up -d`
+2. `./gradlew test` (macOS/Linux) or `gradlew test` (Windows)
+3. `docker compose -f docker-compose.test.yml down`
+
+The **`test`** profile is configured in `src/test/resources/application-test.properties` (separate DB on port `5435`, `spring.sql.init.mode=never`).
+
+### Test classes by category
+
+| Category | Class(es) |
+|----------|-----------|
+| **Mocking tests** | `MuseumApiControllerUnitTest`, `MuseumServiceUnitTest` |
+| **`verify` tests** | `MuseumApiControllerUnitTest`, `MuseumServiceUnitTest` |
+
+Both classes use Mockito `verify(...)` with specific arguments (for example `eq(9)`, `ArgumentCaptor` on `save`). Controller tests assert calls to `MuseumCommandService` and `MuseumMapper`; service tests assert repository `delete`, `save`, and `deleteByMuseum_MuseumID`.
+
+### Code coverage (IntelliJ)
+
+
+![Week 9 code coverage in IntelliJ](src/main/resources/static/images/tests/tests_week_9.png)
 
 ## Week 11
 
