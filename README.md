@@ -623,6 +623,12 @@ The **`test`** profile is configured in `src/test/resources/application-test.pro
 
 Both classes use Mockito `verify(...)` with specific arguments (for example `eq(9)`, `ArgumentCaptor` on `save`). Controller tests assert calls to `MuseumCommandService` and `MuseumMapper`; service tests assert repository `delete`, `save`, and `deleteByMuseum_MuseumID`.
 
+### Continuous integration (GitLab)
+
+The CI pipeline (`.gitlab-ci.yml`) runs on every push with **build** and **test** stages, Gradle cache, a `postgres` service in the test job, and a JUnit report uploaded from `build/test-results/test/**/TEST-*.xml`.
+
+**JUnit test report (recent successful pipeline):** [Pipeline #2549255308 — Tests](https://gitlab.com/kdg-ti/programming-5/projects-25-26/acs201/maksym.durlesku/spring-backend/-/pipelines/2549255308/test_report)
+
 ### Code coverage (IntelliJ)
 
 
