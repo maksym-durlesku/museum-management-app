@@ -713,3 +713,22 @@ Declared in `package.json`.
 |---|---|
 | **Module** | `src/main/js/lib/csrf.js` |
 | **Used by** | `add-museum.js`, `museum.js`, `museums.js` |
+
+---
+
+## Week 12
+
+### Asynchronous CSV import
+
+- Admin-only page at [`/museums/import`](http://localhost:8080/museums/import) (MVC form upload, `ROLE_ADMIN`).
+- `POST` starts import and returns the page immediately with a message that processing is in progress (no waiting for all DB inserts).
+- CSV parsing and saving run in `@Async` on `MuseumServiceSpringDataImpl#importMuseum`.
+- Sample file: `src/main/resources/test-museum.csv` (semicolon-separated museums, header row skipped).
+
+### Caching (museum search)
+
+- Search by name on [`/museums`](http://localhost:8080/museums) via `GET /api/museums/search?text=...` (`@Cacheable("museumSearch")` on `searchMuseums`).
+- The same search term does not query the database twice while the cache entry is valid.
+- Cache is cleared on create, update, delete, and CSV import (`@CacheEvict` on `museumSearch`).
+
+`@EnableAsync`, `@EnableCaching`, and `spring-boot-starter-cache` are configured in the application.

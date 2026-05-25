@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+
+    <th:block
+            th:insert="~{fragments/heading :: heading (title = 'Import museums')}"
+    />
+
+</head>
+
+<body class="import-museums-page">
+
+<header th:replace="~{fragments/navigation :: navbar}"></header>
+
+<main class="container import-museums-container">
+
+    <h1 class="mb-4">Import museums</h1>
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-chevron p-3 bg-body-tertiary rounded-3">
+
+            <li class="breadcrumb-item">
+                <a th:href="@{/museums}">
+                    Museums
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Import museums
+            </li>
+
+        </ol>
+    </nav>
+
+    <div class="alert alert-success" th:if="${inProgress}">
+        <i class="bi bi-hourglass-split"></i>
+
+        <strong>File upload successful!</strong>
+        The import is in progress.
+    </div>
+
+    <form
+            id="import-museums-form"
+            th:action="@{/museums/import}"
+            method="POST"
+            enctype="multipart/form-data"
+            class="mt-4"
+    >
+
+        <div class="mb-4">
+
+            <label for="museumsCsv" class="form-label">
+                Select a CSV file to upload
+            </label>
+
+            <input
+                    class="form-control"
+                    type="file"
+                    name="file"
+                    id="museumsCsv"
+            />
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Import museums
+        </button>
+
+    </form>
+
+</main>
+
+<th:block th:insert="~{fragments/footer :: footer}" />
+
+</body>
+</html>

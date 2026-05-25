@@ -15,11 +15,14 @@ import com.example.prog5.service.interfaces.museum.MuseumQueryService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Collection;
 import java.util.List;
@@ -153,5 +156,23 @@ public class MuseumController {
         Museum saved = commandService.createMuseum(currentUser.getUserId(), museumEntity, exhibitIds);
 
         return "redirect:/museums/" + saved.getMuseumID();
+    }
+
+    @PostMapping("/import")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ModelAndView importMuseum(@RequestParam("file") MultipartFile file)
+            throws Exception {
+        commandService.importMuseum(file.getInputStream());
+        final ModelAndView modelAndView = new ModelAndView("museum-import");
+        modelAndView.getModel().put("inProgress", true);
+        return modelAndView;
+    }
+
+    @GetMapping("/import")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ModelAndView importMuseums() {
+        final ModelAndView modelAndView = new ModelAndView("museum-import");
+        modelAndView.getModel().put("inProgress", false);
+        return modelAndView;
     }
 }

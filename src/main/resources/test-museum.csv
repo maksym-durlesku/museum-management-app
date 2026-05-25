@@ -1,0 +1,6 @@
+name;location;establishedDate;visitorCapacity;rating;isPublic;type
+Belvedere Museum;Vienna, Austria;1781-08-15;4200;4.7;true;ART
+Guggenheim Museum Bilbao;Bilbao, Spain;1997-10-18;5000;4.6;true;ART
+MUNCH Museum;Oslo, Norway;2021-10-22;2800;4.5;true;ART
+Museum Island;Berlin, Germany;1830-01-01;8500;4.8;true;HISTORY
+National Museum of Denmark;Copenhagen, Denmark;1819-05-01;3900;4.4;true;HISTORY

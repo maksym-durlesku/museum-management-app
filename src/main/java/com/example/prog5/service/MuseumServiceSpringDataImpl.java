@@ -15,11 +15,20 @@ import com.example.prog5.repository.MuseumJpaRepository;
 import com.example.prog5.service.interfaces.museum.MuseumAnalyticsService;
 import com.example.prog5.service.interfaces.museum.MuseumCommandService;
 import com.example.prog5.service.interfaces.museum.MuseumQueryService;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Scanner;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Service
 @Transactional
@@ -30,6 +39,7 @@ public class MuseumServiceSpringDataImpl
     private final ExhibitMuseumJpaRepository exhibitMuseumJpaRepository;
     private final ExhibitJpaRepository exhibitJpaRepository;
     private final ApplicationUserJpaRepository applicationUserJpaRepository;
+    private static final Logger LOGGER = LoggerFactory.getLogger(MuseumServiceSpringDataImpl.class);
 
     public MuseumServiceSpringDataImpl(MuseumJpaRepository museumJpaRepository,
                                        ExhibitMuseumJpaRepository exhibitMuseumJpaRepository,
@@ -70,6 +80,7 @@ public class MuseumServiceSpringDataImpl
 
     @Override
     @PreAuthorize("@museumServiceSpringDataImpl.canModify(principal.userId, #id)")
+    @CacheEvict(value = "museumSearch", allEntries = true)
     public void deleteMuseum(int id) {
         Museum museum = museumJpaRepository.findById(id).orElseThrow(() -> NotFoundException.forMuseum(id));
 
@@ -86,6 +97,7 @@ public class MuseumServiceSpringDataImpl
     }
 
     @Override
+    @CacheEvict(value = "museumSearch", allEntries = true)
     public Museum createMuseum(final int userId, Museum museum, List<Integer> exhibitIds) {
         ApplicationUser applicationUser = applicationUserJpaRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User #" + userId + " not found"));
@@ -116,6 +128,7 @@ public class MuseumServiceSpringDataImpl
 
     @Override
     @PreAuthorize("@museumServiceSpringDataImpl.canModify(principal.userId, #id)")
+    @CacheEvict(value = "museumSearch", allEntries = true)
     public Museum update(int id, Museum updatedMuseum) {
 
         Museum museum = museumJpaRepository.findById(id)
@@ -147,7 +160,38 @@ public class MuseumServiceSpringDataImpl
     }
 
     @Override
+    @Cacheable("museumSearch")
     public List<Museum> searchMuseums(String text) {
+        LOGGER.info("Searching for {}", text);
         return museumJpaRepository.findByNameContainingIgnoreCase(text);
+    }
+
+    @Override
+    @Async
+    @CacheEvict(value = "museumSearch", allEntries = true)
+    public void importMuseum(final InputStream inputStream) {
+        final Scanner scanner = new Scanner(inputStream);
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
+        while (scanner.hasNextLine()) {
+            final String line = scanner.nextLine();
+            if (line.startsWith("#") || line.trim().isEmpty()) {
+                continue;
+            }
+            final String[] parts = line.split(";");
+            if (parts.length != 7) {
+                continue;
+            }
+            final Museum museum = new Museum();
+            museum.setName(parts[0]);
+            museum.setLocation(parts[1]);
+            museum.setEstablishedDate(LocalDate.parse(parts[2]));
+            museum.setVisitorCapacity(Integer.parseInt(parts[3]));
+            museum.setRating(Double.parseDouble(parts[4]));
+            museum.setPublic(Boolean.parseBoolean(parts[5]));
+            museum.setType(MuseumType.valueOf(parts[6]));
+            museumJpaRepository.save(museum);
+        }
     }
 }

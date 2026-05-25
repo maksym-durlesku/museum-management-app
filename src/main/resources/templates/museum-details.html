@@ -33,12 +33,13 @@
             <div class="soft-card p-0 overflow-hidden">
               <div class="details-image">
                 <img
-                  id="museum-image"
-                  th:src="${#strings.startsWith(museum.imageFileName(),'http')
-                                ? museum.imageFileName()
-                                : '/images/museums/' + museum.imageFileName()}"
-                  class="w-100 h-100"
-                  th:alt="${museum.name()}"
+                        th:if="${museum.imageFileName() != null}"
+                        id="museum-image"
+                        th:src="${#strings.startsWith(museum.imageFileName(),'http')
+                ? museum.imageFileName()
+                : '/images/museums/' + museum.imageFileName()}"
+                        class="w-100 h-100"
+                        th:alt="${museum.name()}"
                 >
               </div>
             </div>

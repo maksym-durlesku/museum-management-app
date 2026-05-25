@@ -1,0 +1,20 @@
+html,
+body {
+  height: 100%;
+}
+
+body.import-museums-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.import-museums-page main {
+  flex: 1;
+  padding-top: 120px;
+  padding-bottom: 40px;
+}
+
+.import-museums-container {
+  max-width: 900px;
+}
