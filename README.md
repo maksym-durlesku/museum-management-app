@@ -10,20 +10,32 @@
 
 ### Domain entities
 
-- **Museum**: represents a museum (name, location, established date, visitor capacity, rating, image, public flag, type).
-- **Exhibit**: represents an exhibit (title, description, creation date, number of items, estimated value, image, on-display flag, category).
-- **ExhibitMuseum**: join entity that models the many-to-many association between `Exhibit` and `Museum`.
-- **Curator**: represents a curator working in a museum (name, specialization, hire date, years of experience, salary, profile image, certification flag, associated museum).
+| Entity | Description |
+|--------|-------------|
+| **ApplicationUser** | Registered user (name, email, hashed password, role `ADMIN` or `USER`). Used for login and museum ownership. |
+| **Museum** | Museum (name, location, established date, visitor capacity, rating, images, public flag, type). |
+| **Exhibit** | Exhibit (title, description, creation date, number of items, estimated value, images, on-display flag, category). |
+| **ExhibitMuseum** | Join table linking exhibits and museums (many-to-many). |
+| **Curator** | Curator assigned to a museum (name, specialization, hire date, experience, salary, profile image, certification). |
+
+#### Relationships
+
+- **ApplicationUser** → **Museum**: one-to-many (`owner`). Each museum has one owner; a user can own many museums. New museums created via the API are linked to the logged-in user.
+- **Museum** ↔ **Exhibit**: many-to-many through **ExhibitMuseum**. An exhibit can appear in several museums; a museum can list several exhibits.
+- **Museum** → **Curator**: one-to-many. A curator belongs to at most one museum; a museum can have many curators.
+
+`ExhibitMuseum` is the only association entity between exhibits and museums; `ApplicationUser` is not linked to exhibits or curators directly.
 
 ### Prerequisites
 
 - **Java** 21 (or a compatible JDK installed and on your `PATH`)
 - **Gradle wrapper** (already included in the project)
 - **Docker** and **Docker Compose** to run the PostgreSQL database
+- **Node.js/npm** (optional on the host): the Gradle Node plugin can download Node for `npm install`; you still run `npm run build` yourself when frontend sources change (see [Week 11](#week-11))
 
 ### Build and run instructions (CLI only)
 
-All commands below are executed from the **project root** (the directory containing `build.gradle`).
+All commands below are executed from the **project root** (the directory containing `build.gradle` and `package.json`). No IDE is required.
 
 #### 1. Start the PostgreSQL database
 
@@ -33,7 +45,18 @@ docker compose up -d
 
 This starts a PostgreSQL container using the configuration in `docker-compose.yml` (database `boardgames`, user `spring`, password `spring` exposed on port `5050`).
 
-#### 2. Build the application
+#### 2. Build the frontend (webpack)
+
+Required on first clone and after any change under `src/main/js/` or `src/main/scss/`:
+
+```bash
+npm install
+npm run build
+```
+
+Generated assets are written to `src/main/resources/static/js/` and `css/` (gitignored).
+
+#### 3. Build the backend
 
 On macOS/Linux:
 
@@ -47,7 +70,7 @@ On Windows (PowerShell or cmd):
 gradlew clean build
 ```
 
-#### 3. Run the application
+#### 4. Run the application
 
 On macOS/Linux:
 
@@ -68,7 +91,9 @@ Once started, you can open it in a browser at:
 - `http://localhost:8080/museums` – museums overview
 - `http://localhost:8080/exhibits` – exhibits overview
 
-#### 4. Stopping the application and database
+Default seeded admin login: `max@gmail.com` / `12345` (see [Week 4](#week-4)).
+
+#### 5. Stopping the application and database
 
 - Stop the Spring Boot application with `Ctrl + C` in the terminal where `bootRun` is running.
 - Stop and remove the PostgreSQL container:
@@ -77,7 +102,7 @@ Once started, you can open it in a browser at:
 docker compose down
 ```
 
-#### 5. Run all tests (single command)
+#### 6. Run all tests (single command)
 
 Integration, authorization, and unit tests all run together via Gradle. Test classes use `@ActiveProfiles("test")`, so the **`test`** Spring profile is applied automatically—you normally do **not** need to pass a profile flag.
 
@@ -638,20 +663,42 @@ The CI pipeline (`.gitlab-ci.yml`) runs on every push with **build** and **test*
 
 ### Build instructions (npm subproject)
 
-The project includes an embedded frontend built with **npm** and **webpack**. You do not need to install Node.js manually for a normal build: the Gradle Node plugin downloads Node and npm when you run Gradle.
+The project includes an embedded frontend built with **npm** and **webpack**. The Gradle Node plugin can download Node and npm when needed; the frontend bundles are produced by webpack, not by the Java compiler.
 
 - **Sources:** `src/main/js/` (JavaScript), `src/main/scss/` (SCSS)
-- **Output:** `src/main/resources/static/js/` and `src/main/resources/static/css/` (gitignored; generated on build)
-- **Gradle:** `processResources` depends on `npm run build`, so `./gradlew clean build` and `./gradlew bootRun` compile the frontend automatically.
+- **Output:** `src/main/resources/static/js/` and `src/main/resources/static/css/` (gitignored; generated by webpack)
+- **SCSS:** page bundles import shared styles from `src/main/scss/site.scss` (Bootstrap Sass variables, Bootstrap Icons, layout)
+- **Tooling:** ESLint (`npm run lint`), dprint (`npm run format`) — configs at the project root
 
-Optional — frontend-only commands from the project root:
+#### When to run `npm run build`
+
+After **any change** to files under `src/main/js/` or `src/main/scss/`, run `npm run build` before starting or refreshing the app. Spring serves the generated files from `static/js` and `static/css`; without a rebuild, the browser will show old CSS/JS.
+
+`processResources.dependsOn npm_run_build` is intentionally **not** enabled in `build.gradle` (the line is commented out), so `./gradlew bootRun` does **not** run webpack automatically.
+
+#### Typical workflow
+
+From the project root:
 
 ```bash
+# First time (or after pulling dependency changes)
 npm install
+
+# After editing frontend sources
 npm run build
+
+# Then run the Spring Boot app
+./gradlew bootRun
+```
+
+Optional quality checks:
+
+```bash
 npm run lint
 npm run format
 ```
+
+For a full backend build and tests, still run `./gradlew build` or `./gradlew test` as usual (see [Week 6](#week-6)); run `npm run build` separately whenever the frontend changed.
 
 ### Bootstrap icon
 
